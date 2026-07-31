@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Le monde de l'esport — Ici Japon Corp Esport</title>
+<meta name="description" content="Présentation 45 minutes destinée aux collégiens et lycéens : l'esport, ses jeux, son écosystème, ses clubs, ses métiers." />
+
+<!-- =========================================================
+     POLICES
+     Anton  = titres condensés lourds (équivalent libre du display IJC)
+     Poppins = corps de texte, labels, chiffres secondaires
+     Repli système inclus : le deck reste lisible SANS connexion
+     (Impact remplace Anton, Century Gothic remplace Poppins).
+     ========================================================= -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   1. THÈME — TOUT SE PERSONNALISE ICI
+   Les couleurs sont échantillonnées sur le deck
+   « Presentation_IJC_X_Kaboom.pdf » fourni par IJC.
+   ========================================================= */
+:root {
+    /* --- Couleurs de marque IJC --- */
+    --red:        #ba2132;   /* rouge IJC (échantillonné) */
+    --red-dark:   #8c1725;   /* rouge foncé, ombres et survols */
+    --red-soft:   rgba(186, 33, 50, 0.10);
+    --ink:        #1f1f1f;   /* noir IJC */
+    --ink-soft:   #55534f;   /* texte secondaire */
+    --paper:      #f6f2f1;   /* fond papier chaud */
+    --paper-2:    #efebe9;
+    --panel:      #eaeaea;   /* cartes gris clair arrondies */
+    --panel-2:    #e2e0de;
+    --line:       rgba(31, 31, 31, 0.12);
+
+    /* --- Typographie (clamp obligatoire : tout s'adapte) --- */
+    --font-display: 'Anton', 'Haettenschweiler', 'Impact', 'Arial Narrow', sans-serif;
+    --font-body:    'Poppins', 'Century Gothic', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+
+    --title-size:    clamp(2rem, 6.4vw, 6rem);
+    --h2-size:       clamp(1.5rem, 4.4vw, 4rem);
+    --h3-size:       clamp(0.95rem, 1.75vw, 1.5rem);
+    /* Planchers volontairement hauts : le deck est projeté dans une salle
+       de classe, tout doit rester lisible depuis le fond. */
+    --body-size:     clamp(0.78rem, 1.12vw, 1.02rem);
+    --small-size:    clamp(0.7rem, 0.92vw, 0.86rem);
+    --micro-size:    clamp(0.64rem, 0.76vw, 0.74rem);
+    --stat-size:     clamp(2rem, 5.6vw, 5rem);
+    --stat-size-sm:  clamp(1.4rem, 3.2vw, 2.8rem);
+
+    /* --- Espacements --- */
+    --slide-padding: clamp(1rem, 3.4vw, 3.6rem);
+    --content-gap:   clamp(0.6rem, 1.8vw, 1.8rem);
+    --element-gap:   clamp(0.3rem, 0.9vw, 0.9rem);
+    --radius:        clamp(14px, 1.9vw, 30px);
+    --radius-sm:     clamp(8px, 1vw, 16px);
+
+    /* --- Animation --- */
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --dur:  0.62s;
+}
+
+/* =========================================================
+   2. BASE + AJUSTEMENT AU VIEWPORT (bloc obligatoire du skill)
+   Règle d'or : 1 slide = 1 viewport. Jamais de scroll interne.
+   ========================================================= */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { height: 100%; overflow-x: hidden; }
+html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+
+body {
+    font-family: var(--font-body);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: var(--body-size);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Grain papier : SVG inline, aucune requête réseau */
+body::before {
+    content: '';
+    position: fixed; inset: 0;
+    z-index: 9998;
+    pointer-events: none;
+    opacity: 0.28;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.42'/%3E%3C/svg%3E");
+}
+
+.slide {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;          /* mobile : barre d'URL dynamique */
+    overflow: hidden;        /* CRITIQUE : aucun débordement */
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    isolation: isolate;
+}
+
+.slide-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-height: 100%;
+    overflow: hidden;        /* double protection */
+    padding: var(--slide-padding);
+    padding-top: clamp(2.6rem, 5vw, 4.4rem);   /* place pour l'en-tête */
+    padding-bottom: clamp(2.2rem, 4vw, 3.4rem);/* place pour le pied */
+    gap: var(--content-gap);
+    position: relative;
+    z-index: 2;
+}
+
+/* =========================================================
+   3. HABILLAGE IJC — logo, pastille chapitre, numéro, décor
+   ========================================================= */
+
+/* Logo poulpe, coin haut gauche */
+.deck-logo {
+    position: absolute;
+    top: clamp(0.7rem, 1.8vw, 1.6rem);
+    left: clamp(0.7rem, 1.8vw, 1.6rem);
+    width: clamp(24px, 2.6vw, 40px);
+    height: clamp(24px, 2.6vw, 40px);
+    border-radius: 28%;
+    background: var(--red);
+    display: grid; place-items: center;
+    z-index: 5;
+}
+.deck-logo svg { width: 62%; height: 62%; color: #fff; }
+
+/* Pastille noire de chapitre, coin haut droit */
+.deck-chapter {
+    position: absolute;
+    top: clamp(0.7rem, 1.8vw, 1.6rem);
+    right: clamp(0.7rem, 1.8vw, 1.6rem);
+    background: var(--ink);
+    color: #fff;
+    font-size: var(--micro-size);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    padding: 0.42em 1.05em;
+    border-radius: 999px;
+    z-index: 5;
+    white-space: nowrap;
+    max-width: 60vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Numéro de page cerclé, coin bas droit */
+.deck-num {
+    position: absolute;
+    bottom: clamp(0.6rem, 1.5vw, 1.4rem);
+    right: clamp(0.7rem, 1.8vw, 1.6rem);
+    width: clamp(20px, 2.1vw, 30px);
+    height: clamp(20px, 2.1vw, 30px);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    display: grid; place-items: center;
+    font-size: var(--micro-size);
+    font-weight: 600;
+    color: var(--ink-soft);
+    z-index: 5;
+}
+
+/* Décor : poulpe fantôme + arcs concentriques embossés */
+.deco { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.deco .octo {
+    position: absolute;
+    width: clamp(320px, 46vw, 760px);
+    color: var(--ink);
+    opacity: 0.035;
+}
+.deco .arcs {
+    position: absolute;
+    width: clamp(220px, 30vw, 520px);
+    color: var(--ink);
+    opacity: 0.07;
+}
+/* Alternance des positions selon la parité de la slide */
+.slide:nth-child(odd)  .deco .octo { right: -14%; bottom: -22%; }
+.slide:nth-child(even) .deco .octo { left: -16%; top: -20%; }
+.slide:nth-child(odd)  .deco .arcs { left: -8%;  top: -12%; }
+.slide:nth-child(even) .deco .arcs { right: -6%; bottom: -14%; transform: rotate(180deg); }
+
+/* =========================================================
+   4. TYPOGRAPHIE
+   ========================================================= */
+.h-display {
+    font-family: var(--font-display);
+    font-size: var(--title-size);
+    line-height: 0.94;          /* assez d'air pour les capitales accentuees (E, A, C) */
+    text-transform: uppercase;
+    letter-spacing: -0.005em;
+    color: var(--red);
+}
+.h-display.ink { color: var(--ink); }
+
+h2.h-title {
+    font-family: var(--font-display);
+    font-size: var(--h2-size);
+    line-height: 0.96;          /* idem : MEME SPORT, DONNEES, ANNEE... */
+    text-transform: uppercase;
+    color: var(--red);
+    letter-spacing: -0.005em;
+}
+h2.h-title.ink { color: var(--ink); }
+
+h3, .h-sub {
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: var(--h3-size);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+}
+
+.lead   { font-size: clamp(0.8rem, 1.35vw, 1.15rem); color: var(--ink-soft); line-height: 1.55; max-width: 62ch; }
+.muted  { color: var(--ink-soft); }
+.small  { font-size: var(--small-size); }
+.micro  { font-size: var(--micro-size); }
+strong, b { font-weight: 700; color: var(--ink); }
+/* Sur fond sombre ou rouge, `strong` ne doit PAS repasser en noir :
+   il deviendrait invisible. Il hérite de la couleur du bloc. */
+.panel.dark strong, .panel.red strong,
+.card.ink strong, .card.accent strong,
+.pyr .lvl strong, .notes-panel strong { color: inherit; }
+em.hl   { font-style: normal; color: var(--red); font-weight: 700; }
+
+/* Étiquette de section au-dessus des titres */
+.kicker {
+    font-size: var(--micro-size);
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--red);
+    display: flex; align-items: center; gap: 0.6em;
+}
+.kicker::after { content: ''; flex: 0 0 clamp(24px, 4vw, 70px); height: 2px; background: var(--red); }
+
+/* =========================================================
+   5. COMPOSANTS
+   ========================================================= */
+.panel {
+    background: var(--panel);
+    border-radius: var(--radius);
+    padding: clamp(0.7rem, 1.6vw, 1.7rem);
+    min-height: 0;              /* laisse le flex rétrécir sans déborder */
+}
+.panel.dark { background: var(--ink); color: #fff; }
+.panel.dark .muted { color: rgba(255,255,255,0.62); }
+.panel.red  { background: var(--red); color: #fff; }
+.panel.red .muted { color: rgba(255,255,255,0.75); }
+.panel.outline { background: transparent; border: 1.5px solid var(--line); }
+
+.pill {
+    display: inline-block;
+    align-self: flex-start;   /* sinon la pastille s'étire sur toute la colonne flex */
+    background: var(--ink); color: #fff;
+    font-size: var(--micro-size); font-weight: 600;
+    padding: 0.35em 0.95em; border-radius: 999px;
+    white-space: nowrap;
+}
+.pill.red   { background: var(--red); }
+.pill.ghost { background: transparent; color: var(--ink-soft); border: 1px solid var(--line); }
+
+.grid   { display: grid; gap: clamp(0.45rem, 1.1vw, 1.1rem); min-height: 0; }
+.g-2    { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.g-3    { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.g-4    { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.g-5    { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.split  { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: clamp(0.8rem, 2.2vw, 2.4rem); align-items: center; min-height: 0; }
+.split.wide-left { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
+.stack  { display: flex; flex-direction: column; gap: var(--element-gap); min-height: 0; }
+.row    { display: flex; gap: clamp(0.4rem, 1vw, 0.9rem); flex-wrap: wrap; align-items: center; }
+.row .pill { align-self: auto; }   /* dans une rangée, on garde l'alignement vertical */
+
+/* Carte générique */
+.card {
+    background: var(--panel);
+    border-radius: var(--radius-sm);
+    padding: clamp(0.55rem, 1.15vw, 1.15rem);
+    display: flex; flex-direction: column;
+    gap: 0.25em;
+    min-height: 0;
+}
+.card .card-t { font-weight: 800; font-size: clamp(0.72rem, 1.15vw, 1.02rem); line-height: 1.15; }
+.card .card-d { font-size: var(--small-size); color: var(--ink-soft); line-height: 1.35; }
+.card .card-n {
+    font-family: var(--font-display); color: var(--red);
+    font-size: clamp(0.95rem, 1.7vw, 1.6rem); line-height: 1;
+}
+.card.accent { background: var(--red); color: #fff; }
+.card.accent .card-d, .card.accent .card-n { color: rgba(255,255,255,0.85); }
+.card.ink { background: var(--ink); color: #fff; }
+.card.ink .card-d { color: rgba(255,255,255,0.65); }
+
+/* Chiffre clé */
+.stat { display: flex; flex-direction: column; gap: 0.1em; min-width: 0; }
+.stat .num {
+    font-family: var(--font-display); color: var(--red);
+    font-size: var(--stat-size); line-height: 0.85;
+}
+.stat .num.sm { font-size: var(--stat-size-sm); }
+.stat .lbl { font-size: var(--small-size); color: var(--ink-soft); font-weight: 500; line-height: 1.25; }
+.stat.on-dark .num { color: #fff; }
+.stat.on-dark .lbl { color: rgba(255,255,255,0.65); }
+
+/* Liste à puces façon IJC : petit tiret rouge */
+.blist { list-style: none; display: flex; flex-direction: column; gap: clamp(0.3rem, 0.85vh, 0.8rem); }
+.blist li { position: relative; padding-left: 1.5em; font-size: var(--body-size); line-height: 1.4; }
+.blist li::before {
+    content: ''; position: absolute; left: 0; top: 0.62em;
+    width: 0.85em; height: 2px; background: var(--red);
+}
+.blist.tight li { line-height: 1.32; }
+
+/* Liste numérotée */
+.nlist { list-style: none; counter-reset: n; display: flex; flex-direction: column; gap: clamp(0.3rem, 0.9vh, 0.85rem); }
+.nlist li { counter-increment: n; display: grid; grid-template-columns: auto 1fr; gap: 0.75em; align-items: baseline; }
+.nlist li::before {
+    content: counter(n, decimal-leading-zero);
+    font-family: var(--font-display); color: var(--red);
+    font-size: clamp(0.85rem, 1.5vw, 1.35rem); line-height: 1;
+}
+
+/* Barres d'audience horizontales */
+.bars { display: flex; flex-direction: column; gap: clamp(0.32rem, 0.95vh, 0.8rem); }
+.bar-row { display: grid; grid-template-columns: clamp(70px, 11vw, 150px) 1fr auto; gap: 0.7em; align-items: center; }
+.bar-row .bl { font-size: var(--small-size); font-weight: 600; text-transform: uppercase; letter-spacing: 0.01em; }
+.bar-track { background: var(--panel-2); border-radius: 999px; height: clamp(11px, 1.5vw, 20px); overflow: hidden; }
+.bar-fill {
+    display: block;   /* indispensable : sur un <span> inline, width/height sont ignorés */
+    height: 100%; background: var(--red); border-radius: 999px;
+    width: 0; transition: width 1.1s var(--ease);
+}
+.slide.visible .bar-fill { width: var(--w); }
+.bar-row.hl .bar-fill { background: var(--ink); }
+.bar-row .bv { font-family: var(--font-display); font-size: clamp(0.72rem, 1.15vw, 1.1rem); color: var(--ink); }
+
+/* Camembert (conic-gradient, zéro dépendance) */
+.donut {
+    width: clamp(120px, 19vw, 260px); aspect-ratio: 1; border-radius: 50%;
+    background: conic-gradient(
+        var(--red)            0turn 0.58turn,
+        var(--ink)       0.58turn 0.76turn,
+        #8c8a87          0.76turn 0.88turn,
+        #b9b6b3          0.88turn 0.96turn,
+        var(--panel-2)   0.96turn 1turn);
+    display: grid; place-items: center;
+    position: relative;
+    transform: rotate(-90deg) scale(0.9);
+    opacity: 0;
+    transition: transform 0.9s var(--ease), opacity 0.6s var(--ease);
+}
+.slide.visible .donut { transform: rotate(0deg) scale(1); opacity: 1; }
+.donut::after {
+    content: ''; width: 52%; height: 52%; background: var(--paper); border-radius: 50%;
+}
+.legend { display: flex; flex-direction: column; gap: clamp(0.25rem, 0.8vh, 0.7rem); max-width: min(100%, 46ch); }
+.legend div { display: grid; grid-template-columns: auto 1fr auto; gap: 0.6em; align-items: center; font-size: var(--small-size); }
+.legend i { width: 0.75em; height: 0.75em; border-radius: 3px; display: block; }
+.legend .lv { font-weight: 700; }
+
+/* Frise de l'année : 12 mois */
+.year { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; }
+.year .m {
+    text-align: center; font-size: var(--micro-size); font-weight: 700;
+    color: var(--ink-soft); padding-bottom: 0.3em;
+}
+.phase {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px;
+    margin-top: 3px;
+}
+.phase span {
+    border-radius: 5px; padding: 0.42em 0.5em;
+    font-size: var(--micro-size); font-weight: 700; line-height: 1.15;
+    display: grid; place-items: center; text-align: center;
+    background: var(--panel); color: var(--ink-soft);
+    overflow: hidden;
+}
+.phase span.on   { background: var(--red); color: #fff; }
+.phase span.on2  { background: var(--ink); color: #fff; }
+.phase span.on3  { background: #b9b6b3; color: #fff; }
+
+/* Emploi du temps / journée type */
+.tl { display: flex; flex-direction: column; gap: clamp(0.22rem, 0.75vh, 0.62rem); }
+.tl .ti { display: grid; grid-template-columns: clamp(58px, 7.5vw, 96px) 1fr; gap: 0.75em; align-items: baseline; }
+.tl .th { font-family: var(--font-display); color: var(--red); font-size: clamp(0.75rem, 1.25vw, 1.15rem); line-height: 1.1; }
+.tl .td { font-size: var(--body-size); line-height: 1.32; }
+
+/* Pyramide des ligues */
+.pyr { display: flex; flex-direction: column; gap: 5px; align-items: center; }
+.pyr .lvl {
+    border-radius: 8px; padding: clamp(0.35rem, 0.95vw, 0.85rem) 1em;
+    display: grid; grid-template-columns: 1fr auto; gap: 1em; align-items: center;
+    width: 100%;
+}
+.pyr .lvl .n { font-weight: 800; font-size: clamp(0.72rem, 1.15vw, 1.02rem); }
+.pyr .lvl .s { font-size: var(--small-size); opacity: 0.75; text-align: right; }
+.pyr .l1 { background: var(--red);     color: #fff; width: 56%; }
+.pyr .l2 { background: var(--red-dark);color: #fff; width: 68%; }
+.pyr .l3 { background: var(--ink);     color: #fff; width: 80%; }
+.pyr .l4 { background: #6b6966;        color: #fff; width: 90%; }
+.pyr .l5 { background: var(--panel);   color: var(--ink); width: 100%; }
+
+/* Comparatif 2 colonnes */
+.vs { display: grid; grid-template-columns: 1fr auto 1fr; gap: clamp(0.5rem, 1.5vw, 1.4rem); align-items: stretch; min-height: 0; }
+.vs .vsx {
+    font-family: var(--font-display); color: var(--red);
+    font-size: clamp(1rem, 2.2vw, 2rem); display: grid; place-items: center;
+}
+.crow { display: grid; grid-template-columns: 1fr; gap: 0.28em; }
+.crow .ck { font-size: var(--micro-size); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); font-weight: 700; }
+.crow .cv { font-size: var(--small-size); font-weight: 600; line-height: 1.3; }
+
+/* Slide de chapitre */
+.chapter .slide-content { justify-content: center; }
+.chapter .cnum {
+    font-family: var(--font-display); color: var(--red);
+    font-size: clamp(4rem, 17vw, 15rem); line-height: 0.78; opacity: 0.16;
+}
+.chapter .ctitle { font-family: var(--font-display); font-size: var(--title-size); line-height: 0.95; text-transform: uppercase; color: var(--ink); }
+.chapter .ctitle em { font-style: normal; color: var(--red); }
+
+/* Citation */
+.quote { font-family: var(--font-display); font-size: clamp(1.15rem, 3.2vw, 3rem); line-height: 1.02; text-transform: uppercase; color: var(--ink); }
+.quote em { font-style: normal; color: var(--red); }
+
+/* =========================================================
+   6. ANIMATIONS — déclenchées par .visible (IntersectionObserver)
+   ========================================================= */
+.reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+    transition-delay: var(--d, 0s);
+}
+.slide.visible .reveal { opacity: 1; transform: translateY(0); }
+
+.reveal-l { opacity: 0; transform: translateX(-34px); transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease); transition-delay: var(--d, 0s); }
+.slide.visible .reveal-l { opacity: 1; transform: translateX(0); }
+
+.reveal-s { opacity: 0; transform: scale(0.94); transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease); transition-delay: var(--d, 0s); }
+.slide.visible .reveal-s { opacity: 1; transform: scale(1); }
+
+/* Cascade automatique pour les enfants directs marqués .cascade */
+.cascade > * { opacity: 0; transform: translateY(18px); transition: opacity 0.5s var(--ease), transform 0.5s var(--ease); }
+.slide.visible .cascade > * { opacity: 1; transform: translateY(0); }
+.slide.visible .cascade > *:nth-child(1) { transition-delay: 0.06s; }
+.slide.visible .cascade > *:nth-child(2) { transition-delay: 0.12s; }
+.slide.visible .cascade > *:nth-child(3) { transition-delay: 0.18s; }
+.slide.visible .cascade > *:nth-child(4) { transition-delay: 0.24s; }
+.slide.visible .cascade > *:nth-child(5) { transition-delay: 0.30s; }
+.slide.visible .cascade > *:nth-child(6) { transition-delay: 0.36s; }
+.slide.visible .cascade > *:nth-child(7) { transition-delay: 0.42s; }
+.slide.visible .cascade > *:nth-child(8) { transition-delay: 0.48s; }
+
+/* =========================================================
+   7. INTERFACE DE PRÉSENTATION
+   ========================================================= */
+.progress {
+    position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+    background: var(--red); z-index: 9999;
+    transition: width 0.25s linear;
+}
+
+.hud {
+    position: fixed; bottom: clamp(0.6rem, 1.5vw, 1.4rem); left: clamp(0.7rem, 1.8vw, 1.6rem);
+    z-index: 9997; display: flex; gap: 0.5em; align-items: center;
+    font-size: var(--micro-size); color: var(--ink-soft);
+}
+.hud .chip {
+    background: rgba(255,255,255,0.7); border: 1px solid var(--line);
+    border-radius: 999px; padding: 0.34em 0.8em; font-weight: 600;
+    backdrop-filter: blur(6px);
+}
+.hud .chip.live { background: var(--red); color: #fff; border-color: transparent; }
+.hud kbd {
+    font-family: var(--font-body); font-size: inherit; font-weight: 700;
+    background: var(--ink); color: #fff; border-radius: 4px; padding: 0.1em 0.4em;
+}
+
+/* Panneau notes orateur (touche N) */
+.notes-panel {
+    position: fixed; left: 0; right: 0; bottom: 0;
+    max-height: 42vh; overflow-y: auto;
+    background: var(--ink); color: #fff;
+    padding: clamp(0.8rem, 2vw, 1.6rem) clamp(1rem, 3vw, 3rem);
+    z-index: 9996;
+    transform: translateY(101%);
+    transition: transform 0.35s var(--ease);
+    box-shadow: 0 -18px 50px rgba(0,0,0,0.28);
+}
+.notes-panel.open { transform: translateY(0); }
+.notes-panel h4 {
+    font-family: var(--font-display); text-transform: uppercase;
+    color: var(--red); font-size: clamp(0.85rem, 1.5vw, 1.3rem); margin-bottom: 0.4em;
+}
+.notes-panel .nbody { font-size: clamp(0.72rem, 1.05vw, 0.95rem); line-height: 1.55; color: rgba(255,255,255,0.88); max-width: 110ch; }
+.notes-panel .nbody b { color: #fff; }
+
+/* =========================================================
+   8. POINTS DE RUPTURE — écrans courts et étroits
+   ========================================================= */
+@media (max-height: 760px) {
+    :root {
+        --slide-padding: clamp(0.8rem, 2.6vw, 2.2rem);
+        --content-gap:   clamp(0.4rem, 1.3vw, 1.1rem);
+        --title-size:    clamp(1.6rem, 5.4vw, 4rem);
+        --h2-size:       clamp(1.25rem, 3.6vw, 2.6rem);
+        --stat-size:     clamp(1.7rem, 4.6vw, 3.6rem);
+    }
+}
+@media (max-height: 620px) {
+    :root {
+        --slide-padding: clamp(0.6rem, 2.2vw, 1.5rem);
+        --content-gap:   clamp(0.3rem, 1vw, 0.8rem);
+        --title-size:    clamp(1.35rem, 4.6vw, 2.6rem);
+        --h2-size:       clamp(1.05rem, 3vw, 1.9rem);
+        --body-size:     clamp(0.72rem, 1vw, 0.9rem);
+        --stat-size:     clamp(1.4rem, 3.8vw, 2.6rem);
+    }
+    .deco, .hud .hint { display: none; }
+    .chapter .cnum { font-size: clamp(3rem, 12vw, 7rem); }
+}
+@media (max-height: 500px) {
+    :root {
+        --slide-padding: clamp(0.5rem, 1.8vw, 1rem);
+        --title-size: clamp(1.1rem, 3.6vw, 1.9rem);
+        --h2-size:    clamp(0.95rem, 2.6vw, 1.5rem);
+        --body-size:  clamp(0.68rem, 0.9vw, 0.8rem);
+    }
+    .slide-content { padding-top: clamp(2rem, 4vw, 2.6rem); }
+}
+@media (max-width: 860px) {
+    .split, .split.wide-left { grid-template-columns: 1fr; gap: clamp(0.5rem, 2vw, 1rem); }
+    .g-4, .g-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .vs { grid-template-columns: 1fr; }
+    .vs .vsx { display: none; }
+}
+@media (max-width: 560px) {
+    :root { --title-size: clamp(1.4rem, 8vw, 2.6rem); }
+    .g-3, .g-4, .g-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .year, .phase { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .bar-row { grid-template-columns: clamp(56px, 20vw, 90px) 1fr auto; }
+}
+
+/* =========================================================
+   ÉCRANS HAUTS (vidéoprojecteur 16:9, écran de classe)
+   Sans ça, le contenu se tasse au centre et laisse un grand
+   vide en bas. Les blocs principaux occupent la hauteur libre.
+   Les plafonds en vh empêchent tout débordement.
+   ========================================================= */
+@media (min-height: 700px) {
+    .slide-content > .grid {
+        flex: 1 1 auto;
+        max-height: 52vh;
+        grid-auto-rows: minmax(0, 1fr);
+    }
+    /* Cartes étirées : on recentre le texte, sinon chaque carte
+       laisse une zone morte sous son contenu. */
+    .slide-content > .grid > .card,
+    .slide-content > .grid > .panel { justify-content: center; }
+
+    /* Les comparatifs ne s'étirent pas : leur contenu est court,
+       des panneaux de 550 px pour 5 lignes feraient vides. */
+    .slide-content > .vs { flex: 0 1 auto; max-height: 52vh; }
+
+    /* Grilles d'UNE SEULE rangée : on ne les étire pas, sinon on obtient
+       des cartes de 500 px pour deux lignes de texte. `:has()` compte les
+       enfants ; sans support, on retombe sur le comportement étiré. */
+    .slide-content > .grid.g-2:not(:has(> :nth-child(3))),
+    .slide-content > .grid.g-3:not(:has(> :nth-child(4))),
+    .slide-content > .grid.g-4:not(:has(> :nth-child(5))),
+    .slide-content > .grid.g-5:not(:has(> :nth-child(6))) {
+        flex: 0 1 auto;
+        max-height: 34vh;
+    }
+    .slide-content > .grid.g-2:not(:has(> :nth-child(3))) > *,
+    .slide-content > .grid.g-3:not(:has(> :nth-child(4))) > *,
+    .slide-content > .grid.g-4:not(:has(> :nth-child(5))) > *,
+    .slide-content > .grid.g-5:not(:has(> :nth-child(6))) > * {
+        min-height: clamp(60px, 12vh, 140px);
+    }
+
+    .slide-content > .tl,
+    .slide-content > .pyr {
+        flex: 1 1 auto;
+        max-height: 54vh;
+        justify-content: space-evenly;
+    }
+    .slide-content > .bars {
+        flex: 1 1 auto;
+        max-height: 38vh;      /* 5 barres : au-delà, l'espacement se voit trop */
+        justify-content: space-evenly;
+    }
+
+    .slide-content > .split { flex: 0 1 auto; }
+}
+
+/* Téléphone en paysage : la hauteur est la ressource rare.
+   Placé APRÈS les règles de largeur pour les emporter (même spécificité,
+   c'est l'ordre dans le fichier qui tranche). */
+@media (max-height: 520px) and (max-width: 900px) {
+    .vs { grid-template-columns: 1fr 1fr; }
+    .vs .vsx { display: none; }
+    .vs .blist li { padding-left: 1.1em; }
+    .split, .split.wide-left { grid-template-columns: 1fr 1fr; }
+}
+
+/* Accessibilité : mouvement réduit */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.2s !important;
+    }
+    html { scroll-behavior: auto; }
+}
+
+/* Focus visible au clavier */
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+
+/* Impression : une slide par page */
+@media print {
+    html { scroll-snap-type: none; }
+    .slide { page-break-after: always; height: 100vh; }
+    .hud, .notes-panel, .progress { display: none !important; }
+    .reveal, .reveal-l, .reveal-s, .cascade > * { opacity: 1 !important; transform: none !important; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="progress" role="progressbar" aria-label="Progression"></div>
+
+<!-- Modèles réutilisés par le JS pour l'habillage de chaque slide -->
+<template id="tpl-octo">
+<svg class="octo" viewBox="0 0 140 132" fill="none" aria-hidden="true">
+    <path d="M22 70a48 48 0 0 1 96 0" stroke="currentColor" stroke-width="15" stroke-linecap="round"/>
+    <path d="M22 70a24 24 0 0 0 48 0" stroke="currentColor" stroke-width="13" stroke-linecap="round"/>
+    <path d="M70 70a24 24 0 0 0 48 0" stroke="currentColor" stroke-width="13" stroke-linecap="round"/>
+    <path d="M40 92a15 15 0 0 0 30 0" stroke="currentColor" stroke-width="12" stroke-linecap="round"/>
+    <path d="M70 92a15 15 0 0 0 30 0" stroke="currentColor" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="54" cy="56" r="8" fill="currentColor"/>
+    <circle cx="86" cy="56" r="8" fill="currentColor"/>
+</svg>
+</template>
+
+<template id="tpl-arcs">
+<svg class="arcs" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+    <path d="M10 190A180 180 0 0 1 190 10" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
+    <path d="M10 148A138 138 0 0 1 148 10" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
+    <path d="M10 106A96 96 0 0 1 106 10"  stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
+    <path d="M10 64A54 54 0 0 1 64 10"    stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
+</svg>
+</template>
+
+<template id="tpl-logo">
+<svg viewBox="0 0 140 132" fill="none" aria-hidden="true">
+    <path d="M22 70a48 48 0 0 1 96 0" stroke="currentColor" stroke-width="15" stroke-linecap="round"/>
+    <path d="M22 70a24 24 0 0 0 48 0" stroke="currentColor" stroke-width="13" stroke-linecap="round"/>
+    <path d="M70 70a24 24 0 0 0 48 0" stroke="currentColor" stroke-width="13" stroke-linecap="round"/>
+    <circle cx="54" cy="56" r="8" fill="currentColor"/>
+    <circle cx="86" cy="56" r="8" fill="currentColor"/>
+</svg>
+</template>
+
+<main id="deck">
+
+<!-- ============ 00 · OUVERTURE ============ -->
+
+<section class="slide" data-chapter="Ici Japon Corp. Esport"
+    data-notes="<b>Accueil (30 s).</b> Se présenter : prénom, rôle chez Ici Japon Corp Esport, et pourquoi on est là. Annoncer le format : 45 minutes, on coupe pour poser des questions quand on veut. Prévenir : « à la fin, vous saurez comment on entre dans cette industrie — et il n'y a pas qu'en jouant. »">
+    <div class="slide-content" style="justify-content:flex-end;">
+        <div class="stack" style="gap:clamp(0.5rem,1.5vw,1.4rem)">
+            <span class="pill red reveal">45 minutes · collèges &amp; lycées</span>
+            <h1 class="h-display reveal" style="--d:.08s">Le monde<br>de l'esport</h1>
+            <p class="lead reveal" style="--d:.16s; max-width:52ch">
+                Comment un jeu vidéo devient une compétition, une industrie,
+                puis un métier — raconté depuis l'intérieur d'un club.
+            </p>
+            <div class="row reveal" style="--d:.24s; margin-top:clamp(0.3rem,1vw,0.8rem)">
+                <span class="pill">Ici Japon Corp. Esport</span>
+                <span class="pill ghost">League of Legends · LFL</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="slide" data-chapter="Au programme"
+    data-notes="<b>Sommaire (1 min).</b> Ne pas lire les 8 lignes. Dire : « on part de zéro, on finit sur les métiers et comment y entrer ». Pointer le chapitre 8 : c'est celui qui les concerne directement. Les minutes affichées vous servent de repère : si à 20 min vous n'êtes pas au chapitre 4, accélérez.">
+    <div class="slide-content">
+        <div class="stack" style="gap:clamp(0.4rem,1.2vw,1rem)">
+            <span class="kicker reveal">Au programme</span>
+            <h2 class="h-title reveal" style="--d:.06s">45 minutes,<br>8 chapitres</h2>
+        </div>
+        <div class="grid g-2 cascade" style="margin-top:clamp(0.3rem,1vw,0.6rem)">
+            <div class="card"><div class="card-n">01</div><div class="card-t">C'est quoi l'esport ?</div><div class="card-d">Définition, chiffres, idées reçues · 5 min</div></div>
+            <div class="card"><div class="card-n">02</div><div class="card-t">Les jeux</div><div class="card-d">Familles, titres majeurs, critères · 4 min</div></div>
+            <div class="card"><div class="card-n">03</div><div class="card-t">L'écosystème</div><div class="card-d">League of Legends comme exemple · 7 min</div></div>
+            <div class="card"><div class="card-n">04</div><div class="card-t">Deux clubs au microscope</div><div class="card-d">Ici Japon Corp &amp; Karmine Corp · 6 min</div></div>
+            <div class="card"><div class="card-n">05</div><div class="card-t">Comment marche un club</div><div class="card-d">Organisation et revenus · 7 min</div></div>
+            <div class="card"><div class="card-n">06</div><div class="card-t">Le rythme d'une année</div><div class="card-d">Saison, semaine, journée · 4 min</div></div>
+            <div class="card"><div class="card-n">07</div><div class="card-t">Joueur, contrat, carrière</div><div class="card-d">Le vrai quotidien d'un pro · 7 min</div></div>
+            <div class="card accent"><div class="card-n">08</div><div class="card-t">Les métiers &amp; comment y entrer</div><div class="card-d">Ce qui vous concerne · 5 min</div></div>
+        </div>
+    </div>
+</section>
+
+<section class="slide" data-chapter="Avant de commencer"
+    data-notes="<b>Interaction (1 min 30) — ne sautez pas cette slide.</b> Faites lever la main, question après question. Comptez à voix haute. Généralement : presque tous jouent, la moitié regarde de l'esport, deux ou trois veulent en faire un métier. Enchaînez : « donc dans cette salle, il y a déjà des spectateurs et des futurs professionnels. On va voir ce qu'il y a entre les deux. »">
+    <div class="slide-content">
+        <span class="kicker reveal">On commence par vous</span>
+        <h2 class="h-title reveal" style="--d:.06s">Levez la main si…</h2>
+        <div class="grid g-2 cascade" style="margin-top:clamp(0.4rem,1.2vw,1rem)">
+            <div class="panel"><div class="h-sub">…vous jouez à un jeu vidéo<br>chaque semaine</div></div>
+            <div class="panel"><div class="h-sub">…vous avez déjà regardé<br>un match ou un tournoi</div></div>
+            <div class="panel"><div class="h-sub">…vous connaissez le nom<br>d'une équipe esport</div></div>
+            <div class="panel red"><div class="h-sub">…vous aimeriez en faire<br>votre métier</div></div>
+        </div>
+        <p class="lead reveal" style="--d:.5s">Gardez cette dernière main en tête. On y revient à la fin.</p>
+    </div>
+</section>
+
+<!-- ============ 01 · C'EST QUOI L'ESPORT ============ -->
+
+<section class="slide chapter" data-chapter="01 — C'est quoi l'esport ?"
+    data-notes="<b>Transition (10 s).</b> Chapitre 1. Objectif : poser une définition propre et casser deux ou trois idées reçues avant d'aller plus loin.">
+    <div class="slide-content">
+        <div class="cnum reveal">01</div>
+        <div class="ctitle reveal" style="--d:.1s">C'est quoi<br><em>l'esport</em> ?</div>
+    </div>
+</section>
+
+<section class="slide" data-chapter="01 — C'est quoi l'esport ?"
+    data-notes="<b>Définition (1 min 30).</b> Insister sur les 4 conditions : sans règles écrites, sans arbitre et sans classement, c'est du jeu, pas de l'esport. Analogie qui marche bien : « taper dans un ballon au parc, ce n'est pas du football professionnel — c'est le même geste, ce n'est pas la même chose. » Le mot « électronique » dans « sport électronique » : le support change, la structure de compétition est la même.">
+    <div class="slide-content">
+        <div class="split">
+            <div class="stack">
+                <span class="kicker reveal">Définition</span>
+                <h2 class="h-title reveal" style="--d:.06s">La compétition<br>de jeu vidéo,<br>organisée</h2>
+                <p class="lead reveal" style="--d:.14s">
+                    « Esport » = <em class="hl">electronic sport</em>. Une pratique compétitive
+                    du jeu vidéo, encadrée par des règles et des institutions.
+                </p>
+            </div>
+            <div class="panel">
+                <div class="h-sub" style="margin-bottom:0.7em">Il faut les quatre à la fois</div>
+                <ol class="nlist">
+                    <li><span><strong>Des règles écrites</strong> — format, patch de jeu, calendrier, sanctions.</span></li>
+                    <li><span><strong>Un organisateur</strong> — souvent l'éditeur du jeu, parfois une ligue tierce.</span></li>
+                    <li><span><strong>Un classement</strong> — les résultats comptent, ils qualifient ou éliminent.</span></li>
+                    <li><span><strong>Des équipes structurées</strong> — des joueurs, un staff, un contrat.</span></li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="slide" data-chapter="01 — C'est quoi l'esport ?"
+    data-notes="<b>Idées reçues (1 min 30).</b> C'est la slide qui rassure les adultes présents et recadre les élèves. Appuyez surtout sur la 1 et la 4. Sur la 4 : le très haut niveau, c'est 6 à 10 h par jour, mais <i>structurées</i>, avec du staff, du sommeil et du sport — un joueur qui joue 14 h en solo n'est pas un pro, il est en train de se griller.">
+    <div class="slide-content">
+        <span class="kicker reveal">Mise au point</span>
+        <h2 class="h-title reveal" style="--d:.06s">Quatre idées reçues</h2>
+        <div class="grid g-2 cascade" style="margin-top:clamp(0.3rem,1vw,0.8rem)">
+            <div class="card"><div class="card-t">« Jouer beaucoup = être pro »</div><div class="card-d">Faux. Le temps de jeu ne fait pas le niveau. Environ 1 joueur sur 10 000 atteint le niveau requis pour une ligue nationale.</div></div>
+            <div class="card"><div class="card-t">« C'est juste des jeunes qui jouent »</div><div class="card-d">Faux. Autour de 5 joueurs il y a un coach, un analyste, un manager, un préparateur, une équipe contenu, des partenariats.</div></div>
+            <div class="card"><div class="card-t">« Ça ne rapporte rien »</div><div class="card-d">Faux, mais nuancé. C'est une industrie de plusieurs milliards, avec très peu de clubs rentables. On verra pourquoi au chapitre 5.</div></div>
+            <div class="card accent"><div class="card-t">« C'est du sport »</div><div class="card-d">À moitié. En France, l'esport a son propre statut légal depuis 2016 : ce n'est pas juridiquement un sport, mais les joueurs ont un vrai contrat de travail.</div></div>
+        </div>
+    </div>
+</section>
+
+<section class="slide" data-chapter="01 — C'est quoi l'esport ?"
+    data-notes="<b>Chiffres (1 min).</b> Donnez les ordres de grandeur, pas les décimales. Le chiffre qui frappe : 6,7 millions de personnes ont regardé la finale des Mondiaux 2025 <i>hors Chine</i> — précisez « hors Chine », car avec la Chine on parle de dizaines de millions. Comparez à une audience télé qu'ils connaissent (un match de Ligue 1). Source : deck IJC.">
+    <div class="slide-content">
+        <span class="kicker reveal">Ordres de grandeur</span>
+        <h2 class="h-title reveal" style="--d:.06s">L'esport aujourd'hui</h2>
+        <div class="grid g-4 cascade" style="margin-top:clamp(0.4rem,1.4vw,1.2rem)">
+            <div class="panel"><div class="stat"><div class="num">100M</div><div class="lbl">joueurs de League of Legends dans le monde</div></div></div>
+            <div class="panel"><div class="stat"><div class="num">6,7M</div><div class="lbl">spectateurs sur la finale des Mondiaux 2025, hors Chine</div></div></div>
+            <div class="panel"><div class="stat"><div class="num">210K</div><div class="lbl">pic de spectateurs sur la LFL, le championnat français, été 2025</div></div></div>
+            <div class="panel red"><div class="stat on-dark"><div class="num">1<span style="font-size:0.5em"> sur </span>10 000</div><div class="lbl">l'ordre de grandeur des joueurs qui atteignent le niveau professionnel</div></div></div>
+        </div>
+        <p class="micro muted reveal" style="--d:.55s">Sources : dossier Ici Japon Corp Esport · Esports Charts. Le dernier chiffre est une estimation d'ordre de grandeur.</p>
+    </div>
+</section>
+
+<section class="slide" data-chapter="01 — C'est quoi l'esport ?"
+    data-notes="<b>Histoire (1 min).</b> À dérouler vite, c'est du rythme. Le point à retenir : l'esport n'est pas né avec le streaming, il a 50 ans. Ce qui a changé récemment, c'est la <i>diffusion</i> — Twitch et YouTube ont transformé une pratique de niche en industrie de spectacle. En France, tout s'accélère à partir de 2018-2019 avec la LFL.">
+    <div class="slide-content">
+        <span class="kicker reveal">Repères</span>
+        <h2 class="h-title reveal" style="--d:.06s">Cinquante ans<br>de compétition</h2>
+        <div class="tl reveal" style="--d:.14s; margin-top:clamp(0.3rem,1vw,0.8rem)">
+            <div class="ti"><div class="th">1972</div><div class="td">Premier tournoi connu, à l'université de Stanford, sur <em class="hl">Spacewar!</em> Le prix : un abonnement à un magazine.</div></div>
+            <div class="ti"><div class="th">1997</div><div class="td">Red Annihilation, sur <em class="hl">Quake</em> : 2 000 participants, une Ferrari à gagner. L'esport devient un spectacle.</div></div>
+            <div class="ti"><div class="th">2011</div><div class="td">Riot Games lance les premiers <em class="hl">Championnats du Monde</em> de League of Legends. L'éditeur organise lui-même sa compétition.</div></div>
+            <div class="ti"><div class="th">2016</div><div class="td">La France crée un <em class="hl">statut légal du joueur professionnel</em>. Un cadre unique en Europe.</div></div>
+            <div class="ti"><div class="th">2019</div><div class="td">Naissance de la <em class="hl">LFL</em>, le championnat français de League of Legends. Le début du boom national.</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ 02 · LES JEUX ============ -->
+
+<section class="slide chapter" data-chapter="02 — Les jeux"
+    data-notes="<b>Transition (10 s).</b> Chapitre 2, le plus court. Objectif : montrer que « l'esport » n'existe pas au singulier — ce sont des scènes très différentes qui ne se ressemblent pas.">
+    <div class="slide-content">
+        <div class="cnum reveal">02</div>
+        <div class="ctitle reveal" style="--d:.1s">Les jeux<br><em>esport</em></div>
+    </div>
+</section>
+
+<section class="slide" data-chapter="02 — Les jeux"
+    data-notes="<b>Familles (1 min 30).</b> Demandez à la salle de citer un jeu par famille avant de révéler — ça les réveille. Le point important : chaque famille a son propre écosystème, ses propres ligues, ses propres métiers. Un analyste League of Legends ne fait pas le même travail qu'un analyste Counter-Strike.">
+    <div class="slide-content">
+        <span class="kicker reveal">Panorama</span>
+        <h2 class="h-title reveal" style="--d:.06s">Six familles,<br>six mondes</h2>
+        <div class="grid g-3 cascade" style="margin-top:clamp(0.3rem,1vw,0.8rem)">
+            <div class="card"><div class="card-n">MOBA</div><div class="card-t">League of Legends, Dota 2</div><div class="card-d">5 contre 5, stratégie et objectifs. Les matchs les plus longs, les scènes les plus structurées.</div></div>
+            <div class="card"><div class="card-n">FPS tactique</div><div class="card-t">Counter-Strike 2, Valorant</div><div class="card-d">5 contre 5 en manches. Précision, communication, économie de round.</div></div>
+            <div class="card"><div class="card-n">Battle royale</div><div class="card-t">Fortnite, PUBG, Apex</div><div class="card-d">Beaucoup d'équipes en même temps. Format spectaculaire, plus difficile à commenter.</div></div>
+            <div class="card"><div class="card-n">Sport &amp; véhicules</div><div class="card-t">EA FC, Rocket League, F1</div><div class="card-d">Les clubs de football traditionnels y sont très présents. Passerelle naturelle avec le sport.</div></div>
+            <div class="card"><div class="card-n">Combat</div><div class="card-t">Street Fighter, Tekken, Smash</div><div class="card-d">Du 1 contre 1. Une culture communautaire forte, des tournois ouverts à tous.</div></div>
+            <div class="card"><div class="card-n">Cartes &amp; auto-battler</div><div class="card-t">Hearthstone, Teamfight Tactics</div><div class="card-d">Individuel, réflexion, gestion de ressources. Souvent en ligne uniquement.</div></div>
+        </div>
+    </div>
+</section>
+
+<section class="slide" data-chapter="02 — Les jeux"
+    data-notes="<b>Critères (1 min 30).</b> C'est la slide la plus « intelligente » du chapitre. Faites-la vivre avec un contre-exemple : un excellent jeu solo n'aura jamais de scène esport, parce qu'il ne coche ni l'équilibrage compétitif ni le spectacle. Et rappelez que le critère 5 est décisif : sans l'éditeur, pas de scène — c'est lui qui possède le jeu.">
+    <div class="slide-content">
+        <div class="split wide-left">
+            <div class="stack">
+                <span class="kicker reveal">Pourquoi ces jeux-là</span>
+                <h2 class="h-title reveal" style="--d:.06s">Cinq conditions<br>pour devenir<br>un jeu esport</h2>
+                <p class="lead reveal" style="--d:.14s">Un bon jeu ne devient pas automatiquement un jeu de compétition. Il lui faut ces cinq propriétés — et la dernière ne dépend pas des joueurs.</p>
+            </div>
+            <div class="panel">
+                <ol class="nlist">
+                    <li><span><strong>Équilibrage</strong> — les deux camps doivent partir à égalité.</span></li>
+                    <li><span><strong>Profondeur</strong> — un plafond de maîtrise qu'on n'atteint jamais vraiment.</span></li>
+                    <li><span><strong>Lisibilité</strong> — un spectateur qui n'y joue pas doit comprendre qui gagne.</span></li>
+                    <li><span><strong>Fiabilité technique</strong> — serveurs stables, mode observateur, replay.</span></li>
+                    <li><span><strong>Un éditeur qui investit</strong> — ligues, dotations, calendrier, règlement.</span></li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ 03 · L'ÉCOSYSTÈME ============ -->
+
+<section class="slide chapter" data-chapter="03 — L'écosystème (LoL)"
+    data-notes="<b>Transition (10 s).</b> Chapitre 3, le cœur théorique de l'intervention. On prend un seul jeu et on démonte toute la mécanique. Annoncez-le : « à la fin de ce chapitre, vous saurez qui gagne de l'argent et grâce à qui. »">
+    <div class="slide-content">
+        <div class="cnum reveal">03</div>
+        <div class="ctitle reveal" style="--d:.1s">L'écosystème<br><em>League of Legends</em></div>
+    </div>
+</section>
+
+<section class="slide" data-chapter="03 — L'écosystème (LoL)"
+    data-notes="<b>Le jeu (45 s).</b> Rapide. Objectif : justifier pourquoi on prend LoL comme exemple plutôt qu'un autre. C'est le jeu le plus joué et le plus regardé au monde, il a la scène la mieux structurée, et c'est celle sur laquelle IJC est engagé. S'il y a des joueurs de LoL dans la salle, c'est le moment de les faire lever la main.">
+    <div class="slide-content">
+        <div class="split">
+            <div class="stack">
+                <span class="kicker reveal">Notre exemple</span>
+                <h2 class="h-title reveal" style="--d:.06s">League<br>of Legends</h2>
+                <p class="lead reveal" style="--d:.14s">
+                    Sorti en 2009, édité par <em class="hl">Riot Games</em>. Deux équipes de cinq,
+                    une carte, un objectif : détruire la base adverse. Une partie dure de
+                    25 à 40 minutes.
+                </p>
+                <p class="lead reveal" style="--d:.2s">
+                    C'est le MOBA le plus joué et le plus regardé de la planète — donc
+                    l'écosystème le plus complet à observer.
+                </p>
+            </div>
+            <div class="grid g-2 cascade">
+                <div class="panel"><div class="stat"><div class="num sm">100M</div><div class="lbl">joueurs dans le monde</div></div></div>
+                <div class="panel"><div class="stat"><div class="num sm">2009</div><div class="lbl">année de sortie du jeu</div></div></div>
+                <div class="panel"><div class="stat"><div class="num sm">5v5</div><div class="lbl">cinq rôles : top, jungle, mid, ADC, support</div></div></div>
+                <div class="panel"><div class="stat"><div class="num sm">6,7M</div><div class="lbl">spectateurs, finale des Mondiaux 2025 hors Chine</div></div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="slide" data-chapter="03 — L'écosystème (LoL)"
+    data-notes="<b>Le rôle de l'éditeur (1 min 30) — slide clé.</b> C'est LA différence avec le football. Dans le foot, personne ne possède le sport. Dans l'esport, l'éditeur possède le jeu, les règles, les droits d'image, et il organise lui-même la compétition. Conséquence directe : un club esport est un locataire, pas un propriétaire. Si Riot ferme une ligue, les clubs de cette ligue disparaissent. C'est le risque numéro un du métier.">
+    <div class="slide-content">
+        <span class="kicker reveal">La grande différence avec le sport</span>
+        <h2 class="h-title reveal" style="--d:.06s">L'éditeur possède<br>le terrain</h2>
+        <div class="vs reveal" style="--d:.16s; margin-top:clamp(0.3rem,1vw,0.9rem)">
+            <div class="panel">
+                <div class="h-sub" style="margin-bottom:0.6em">Football</div>
+                <ul class="blist tight small">
+                    <li>Personne ne possède les règles du jeu</li>
+                    <li>Les fédérations sont indépendantes</li>
+                    <li>Un club peut vivre 100 ans</li>
+                    <li>Le terrain appartient au club ou à la ville</li>
+                </ul>
+            </div>
+            <div class="vsx">≠</div>
+            <div class="panel red">
+                <div class="h-sub" style="margin-bottom:0.6em">Esport</div>
+                <ul class="blist tight small" style="--red:#fff">
+                    <li>Riot Games possède League of Legends</li>
+                    <li>Riot écrit les règles et organise les ligues</li>
+                    <li>Riot choisit quels clubs participent</li>
+                    <li>Riot peut modifier le jeu du jour au lendemain</li>
+                </ul>
+            </div>
+        </div>
+        <p class="lead reveal" style="--d:.3s">Un club esport n'est pas propriétaire de son sport. Il est <strong>partenaire d'un éditeur</strong> — et ça change tout son modèle économique.</p>
+    </div>
+</section>
+
+<section class="slide" data-chapter="03 — L'écosystème (LoL)"
+    data-notes="<b>La pyramide (1 min 30).</b> Montez du bas vers le haut avec la main. Message : il existe un chemin continu du jeu classé jusqu'aux Mondiaux — mais l'entonnoir est brutal. Situez IJC : la LFL, c'est le 3e étage, l'élite nationale. Karmine Corp est présent sur trois étages à la fois. Précisez que les formats de ligues changent régulièrement — c'est un écosystème en mouvement.">
+    <div class="slide-content">
+        <span class="kicker reveal">La hiérarchie</span>
+        <h2 class="h-title reveal" style="--d:.06s">Du jeu classé<br>aux Mondiaux</h2>
+        <div class="pyr reveal" style="--d:.16s; margin-top:clamp(0.3rem,1vw,0.8rem)">
+            <div class="lvl l1"><span class="n">Championnats du Monde</span><span class="s">Les meilleures équipes de la planète</span></div>
+            <div class="lvl l2"><span class="n">LEC — ligue européenne</span><span class="s">L'élite du continent · 10 équipes</span></div>
+            <div class="lvl l3"><span class="n">LFL — championnat de France</span><span class="s">L'élite nationale · <strong>Ici Japon Corp y joue</strong></span></div>
+            <div class="lvl l4"><span class="n">Division 2 &amp; ligues régionales</span><span class="s">L'antichambre, là où on se fait repérer</span></div>
+            <div class="lvl l5"><span class="n">Jeu classé, tournois amateurs, universitaire</span><span class="s">Des millions de joueurs · le point de départ de tout le monde</span></div>
+        </div>
+        <p class="micro muted reveal" style="--d:.34s">Les formats et le nom des ligues évoluent presque chaque saison. La structure en étages, elle, reste.</p>
+    </div>
+</section>
+
+<section class="slide" data-chapter="03 — L'écosystème (LoL)"
+    data-notes="<b>La LFL (1 min).</b> Le chiffre à faire retenir : la LFL fait de meilleures audiences que la ligue nord-américaine, et rivalise certains jours avec la ligue européenne. Ce n'est pas une petite ligue de province. Et citez les diffuseurs — Webedia, Orange, Paramount, France TV — pour montrer que des acteurs médias très classiques ont investi le secteur. C'est aussi la preuve qu'il y a des métiers autour.">
+    <div class="slide-content">
+        <div class="split">
+            <div class="stack">
+                <span class="kicker reveal">Le championnat de France</span>
+                <h2 class="h-title reveal" style="--d:.06s">La LFL</h2>
+                <p class="lead reveal" style="--d:.14s">
+                    Créée en 2019, la Ligue Française de League of Legends est devenue
+                    l'une des <em class="hl">ligues nationales les plus suivies au monde</em>.
+                </p>
+                <p class="lead reveal" style="--d:.2s">
+                    Elle réalise de meilleures audiences que la ligue nord-américaine,
+                    et rejoint parfois la ligue européenne sur certaines journées.
+                </p>
+            </div>
+            <div class="stack">
+                <div class="panel reveal" style="--d:.2s">
+                    <div class="h-sub" style="margin-bottom:0.5em">Diffusée par</div>
+                    <div class="row">
+                        <span class="pill ghost">Webedia</span>
+                        <span class="pill ghost">Orange</span>
+                        <span class="pill ghost">Paramount</span>
+                        <span class="pill ghost">France TV</span>
+                    </div>
+                </div>
+                <div class="panel red reveal" style="--d:.28s">
+                    <div class="stat on-dark">
+                        <div class="num sm">210 400</div>
+                        <div class="lbl">pic de spectateurs simultanés sur la LFL, été 2025</div>
+                    </div>
+                </div>
+                <div class="panel reveal" style="--d:.36s">
+                    <p class="small muted">Des finales se jouent devant plusieurs milliers de personnes dans des salles physiques, avec un vrai dispositif de production télé.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="slide" data-chapter="03 — L'écosystème (LoL)"
+    data-notes="<b>Audiences (1 min).</b> Laissez les barres se remplir avant de parler. Puis pointez la barre noire : la LFL, championnat national d'un seul pays, joue dans la même catégorie que des ligues continentales entières. C'est ça, l'argument qui fait venir les sponsors — et donc qui crée les emplois. Source : Esports Charts, pics de spectateurs 2025.">
+    <div class="slide-content">
+        <span class="kicker reveal">Pics de spectateurs · 2025</span>
+        <h2 class="h-title reveal" style="--d:.06s">La France<br>joue dans la cour<br>des grands</h2>
+        <div class="bars reveal" style="--d:.16s; margin-top:clamp(0.3rem,1vw,0.9rem)">
+            <div class="bar-row"><span class="bl">LEC Summer</span><span class="bar-track"><span class="bar-fill" style="--w:100%"></span></span><span class="bv">732,6 K</span></div>
+            <div class="bar-row"><span class="bl">LCS Summer</span><span class="bar-track"><span class="bar-fill" style="--w:50.5%"></span></span><span class="bv">370,2 K</span></div>
+            <div class="bar-row"><span class="bl">CBLOL S2</span><span class="bar-track"><span class="bar-fill" style="--w:45.2%"></span></span><span class="bv">331,4 K</span></div>
+            <div class="bar-row"><span class="bl">LPL Summer</span><span class="bar-track"><span class="bar-fill" style="--w:38.5%"></span></span><span class="bv">281,9 K</span></div>
+            <div class="bar-row hl"><span class="bl">LFL Summer</span><span class="bar-track"><span class="bar-fill" style="--w:28.7%"></span></span><span class="bv">210,4 K</span></div>
+        </div>
+        <p class="micro muted reveal" style="--d:.4s">LEC = Europe · LCS = Amérique du Nord · CBLOL = Brésil · LPL = Chine · LFL = France. Source : Esports Charts, via le dossier Ici Japon Corp Esport.</p>
+    </div>
+</section>
+
+<section class="slide" data-chapter="03 — L'écosystème (LoL)"
+    data-notes="<b>Chaîne de valeur (1 min 30) — slide importante.</b> Faites-la lire de gauche à droite comme un circuit. Question à poser à la salle : « à votre avis, qui paie tout ça ? » Réponse : les marques, parce que vous êtes là. L'audience est le vrai produit. Ce n'est pas cynique, c'est le même modèle que la télévision — mais il faut qu'ils le comprennent pour comprendre les revenus au chapitre 5.">
+    <div class="slide-content">
+        <span class="kicker reveal">Qui fait quoi</span>
+        <h2 class="h-title reveal" style="--d:.06s">La chaîne de valeur</h2>
+        <div class="grid g-3 cascade" style="margin-top:clamp(0.3rem,1vw,0.8rem)">
+            <div class="card ink"><div class="card-n" style="color:var(--red)">01</div><div class="card-t">L'éditeur</div><div class="card-d">Riot Games. Possède le jeu, écrit les règles, organise les ligues, produit la diffusion.</div></div>
+            <div class="card"><div class="card-n">02</div><div class="card-t">Les ligues</div><div class="card-d">LEC, LFL… Elles sélectionnent les clubs, vendent les droits de diffusion et le sponsoring de ligue.</div></div>
+            <div class="card"><div class="card-n">03</div><div class="card-t">Les clubs</div><div class="card-d">IJC, Karmine Corp… Ils recrutent, entraînent, produisent du contenu et vendent leur audience.</div></div>
+            <div class="card"><div class="card-n">04</div><div class="card-t">Les joueurs &amp; le staff</div><div class="card-d">Ils fournissent la performance et l'image. Salaire, primes, revenus de streaming.</div></div>
+            <div class="card"><div class="card-n">05</div><div class="card-t">Les médias</div><div class="card-d">Diffuseurs, casteurs, sites spécialisés. Ils transforment un match en spectacle racontable.</div></div>
+            <div class="card accent"><div class="card-n">06</div><div class="card-t">Vous</div><div class="card-d">Le public. Votre attention est ce que les marques achètent. C'est vous qui financez la chaîne entière.</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ 04 · DEUX CLUBS ============ -->
+
+<section class="slide chapter" data-chapter="04 — Deux clubs"
+    data-notes="<b>Transition (10 s).</b> Chapitre 4. On quitte la théorie. Deux clubs français, deux tailles, deux stratégies : celui d'où je viens, et le plus connu de France.">
+    <div class="slide-content">
+        <div class="cnum reveal">04</div>
+        <div class="ctitle reveal" style="--d:.1s">Deux clubs<br>au <em>microscope</em></div>
+    </div>
+</section>
+
+<section class="slide" data-chapter="04 — Ici Japon Corp Esport"
+    data-notes="<b>IJC — identité (1 min 30).</b> Racontez l'histoire plutôt que de lire la fiche : au départ un projet de joueurs appelé Ascent, racheté et relancé par Ici Japon. Insistez sur le positionnement franco-japonais, qui n'est pas décoratif : il oriente le recrutement, les partenaires et la communication. Et sur le fait qu'une structure d'un an se retrouve déjà en finale d'EMEA Masters.">
+    <div class="slide-content">
+        <div class="split">
+            <div class="stack">
+                <span class="kicker reveal">Exemple 1</span>
+                <h2 class="h-title reveal" style="--d:.06s">Ici Japon<br>Corp. Esport</h2>
+                <p class="lead reveal" style="--d:.14s">
+                    Anciennement <em class="hl">Ascent</em>, la structure est reprise par le groupe
+                    Ici Japon. Actionnaire majoritaire : Ici Japon. Aux côtés des trois
+                    fondateurs du projet initial.
+                </p>
+                <p class="lead reveal" style="--d:.2s">
+                    Un positionnement assumé : une <strong>double culture française et japonaise</strong>,
+                    qui guide le recrutement, les partenaires et la communication au quotidien.
+                </p>
+            </div>
+            <div class="stack">
+                <div class="grid g-2 cascade">
+                    <div class="panel"><div class="stat"><div class="num sm">10</div><div class="lbl">personnes à la structure</div></div></div>
+                    <div class="panel"><div class="stat"><div class="num sm">15</div><div class="lbl">staff et joueurs au total</div></div></div>
+                </div>
+                <div class="panel reveal" style="--d:.3s">
+                    <div class="h-sub" style="margin-bottom:0.5em">Direction</div>
+                    <ul class="blist tight small">
+                        <li><strong>Benoît Theveny (Tev)</strong> — président</li>
+                        <li><strong>Joseph Desquaires</strong> — directeur des opérations</li>
+                        <li><strong>Loris Culas (Titatitutu)</strong> — directeur financier, ex-joueur pro et data analyst</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="slide" data-chapter="04 — Ici Japon Corp Esport"
+    data-notes="<b>IJC — l'écosystème 360 (1 min).</b> Slide qui surprend toujours. L'esport n'est qu'une branche parmi huit. Message pour les élèves : les compétences transfèrent. Quelqu'un qui sait monter une vidéo peut travailler sur la chaîne, l'hôtel, la marque de vêtements ou l'équipe. C'est aussi la stratégie financière du groupe : l'esport n'a pas à être rentable tout seul.">
+    <div class="slide-content">
+        <span class="kicker reveal">Ici Japon Corp</span>
+        <h2 class="h-title reveal" style="--d:.06s">L'esport n'est<br>qu'une branche</h2>
+        <div class="grid g-4 cascade" style="margin-top:clamp(0.4rem,1.2vw,1rem)">
+            <div class="card"><div class="card-t">YouTube</div><div class="card-d">Ici Japon, Ici Japon Corp, IJC Esport, Tev et Louis</div></div>
+            <div class="card accent"><div class="card-t">Esport</div><div class="card-d">Ici Japon Corp. Esport — la branche compétition</div></div>
+            <div class="card"><div class="card-t">Hôtellerie</div><div class="card-d">Ici Japon Village</div></div>
+            <div class="card"><div class="card-t">Vêtement</div><div class="card-d">Tous imparfaits</div></div>
+            <div class="card"><div class="card-t">E-commerce</div><div class="card-d">Tokyo Card, Tokyo Loots, OnamaeSama</div></div>
+            <div class="card"><div class="card-t">Application</div><div class="card-d">Kanji Burger</div></div>
+            <div class="card"><div class="card-t">Mission Japan</div><div class="card-d">Programme de découverte du Japon</div></div>
+            <div class="card ink"><div class="card-t">Projet Odyssée</div><div class="card-d">Un musée du jeu vidéo en France</div></div>
+        </div>
+    </div>
+</section>
+
+<section class="slide" data-chapter="04 — Ici Japon Corp Esport"
+    data-notes="<b>IJC — la communauté (1 min).</b> Le chiffre stratégique est en bas à droite : l'âge. La plupart des audiences esport ont 16-24 ans. Celle d'Ici Japon a majoritairement 25-44 ans — des gens qui travaillent, qui ont un pouvoir d'achat. Pour un annonceur, c'est beaucoup plus intéressant. C'est un argument commercial concret : montrez-leur qu'un club se vend avec des données, pas avec des trophées.">
+    <div class="slide-content">
+        <div class="split">
+            <div class="stack">
+                <span class="kicker reveal">L'actif principal</span>
+                <h2 class="h-title reveal" style="--d:.06s">Une communauté<br>de 1,6 million</h2>
+                <p class="lead reveal" style="--d:.14s">
+                    Avant d'être un club, Ici Japon est une audience. C'est elle
+                    qu'on amène progressivement vers l'esport — et c'est elle
+                    qu'on vend aux partenaires.
+                </p>
+                <div class="panel red reveal" style="--d:.22s">
+                    <div class="h-sub">Un profil d'âge unique dans l'esport</div>
+                    <p class="small" style="color:rgba(255,255,255,0.8); margin-top:0.4em">45 % ont 25-34 ans · 36,9 % ont 35-44 ans. Là où la plupart des audiences esport sont adolescentes.</p>
+                </div>
+            </div>
+            <div class="stack">
+                <div class="panel reveal" style="--d:.2s">
+                    <div class="stat"><div class="num">1,6M</div><div class="lbl">abonnés cumulés sur l'ensemble des chaînes</div></div>
+                </div>
+                <div class="grid g-2 cascade">
+                    <div class="panel"><div class="stat"><div class="num sm">1M</div><div class="lbl">abonnés sur la chaîne principale, 150 M de vues</div></div></div>
+                    <div class="panel"><div class="stat"><div class="num sm">78 / 22</div><div class="lbl">répartition hommes / femmes, en %</div></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="slide" data-chapter="04 — Ici Japon Corp Esport"
+    data-notes="<b>IJC — l'équipe (1 min).</b> Cinq joueurs, cinq rôles, et un staff. Si vous présentez Kaboom : jungler turc, passé par Papara SuperMassive en Turquie, recruté pour la saison 2026. C'est un bon exemple de mobilité internationale — un joueur change de pays pour son métier, comme un footballeur. Précisez que les effectifs bougent chaque année : vérifiez la composition avant de présenter.">
+    <div class="slide-content">
+        <span class="kicker reveal">Saison 2026 · LFL</span>
+        <h2 class="h-title reveal" style="--d:.06s">L'équipe</h2>
+        <div class="grid g-5 cascade" style="margin-top:clamp(0.4rem,1.2vw,1rem)">
+            <div class="card"><div class="card-n">Top</div><div class="card-t">Badlulu</div></div>
+            <div class="card accent"><div class="card-n" style="color:#fff">Jungle</div><div class="card-t">Kaboom</div><div class="card-d">Recrue 2026, venu de la scène turque</div></div>
+            <div class="card"><div class="card-n">Mid</div><div class="card-t">Dajor</div></div>
+            <div class="card"><div class="card-n">ADC</div><div class="card-t">Soldier</div></div>
+            <div class="card"><div class="card-n">Support</div><div class="card-t">Whiteinn</div></div>
+        </div>
+        <div class="grid g-2 reveal" style="--d:.4s; margin-top:clamp(0.3rem,1vw,0.7rem)">
+            <div class="panel">
+                <div class="h-sub" style="margin-bottom:0.4em">Le staff autour d'eux</div>
+                <p class="small muted">Coachs, manager d'équipe, analyse de données. Une plateforme interne dédiée à l'équipe LFL est développée en interne.</p>
+            </div>
+            <div class="panel">
+                <div class="h-sub" style="margin-bottom:0.4em">Palmarès récent</div>
+                <p class="small muted">Finaliste des EMEA Masters Winter 2025 · finaliste LFL Flash 2025 · 5<sup>e</sup> LFL Spring 2025. En un an d'existence.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="slide" data-chapter="04 — Karmine Corp"
+    data-notes="<b>Karmine Corp (1 min 30).</b> Ils connaissent, laissez-les réagir. Le point à faire passer : KC n'a pas gagné en achetant les meilleurs joueurs, il a gagné en construisant une communauté d'abord — le « Blue Wall ». Kameto était streamer avant d'être patron de club. C'est un modèle média autant que sportif : le club vend un spectacle et une identité, pas seulement des résultats.">
+    <div class="slide-content">
+        <div class="split">
+            <div class="stack">
+                <span class="kicker reveal">Exemple 2</span>
+                <h2 class="h-title reveal" style="--d:.06s">Karmine<br>Corp</h2>
+                <p class="lead reveal" style="--d:.14s">
+                    Fondé en 2020 par <em class="hl">Kameto</em> et <em class="hl">Prime</em>, deux créateurs de contenu.
+                    Devenu en cinq ans le club le plus populaire de France.
+                </p>
+                <p class="lead reveal" style="--d:.2s">
+                    Sa force n'est pas d'abord sportive : c'est une <strong>communauté</strong>,
+                    le « Blue Wall », capable de remplir une salle de plusieurs milliers
+                    de personnes pour un match de jeu vidéo.
+                </p>
+            </div>
+            <div class="stack">
+                <div class="panel reveal" style="--d:.2s">
+                    <div class="h-sub" style="margin-bottom:0.5em">Présent sur plusieurs jeux</div>
+                    <div class="row">
+                        <span class="pill">League of Legends</span>
+                        <span class="pill ghost">Valorant</span>
+                        <span class="pill ghost">Rocket League</span>
+                        <span class="pill ghost">Teamfight Tactics</span>
+                    </div>
+                </div>
+                <div class="panel ink reveal" style="--d:.3s">
+                    <div class="h-sub" style="margin-bottom:0.4em">La leçon</div>
+                    <p class="small" style="color:rgba(255,255,255,0.72)">Karmine Corp a construit son audience <strong style="color:#fff">avant</strong> ses résultats. Dans l'esport, la communauté précède souvent les trophées — et c'est elle qui finance les trophées.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="slide" data-chapter="04 — Karmine Corp"
+    data-notes="<b>KC — les trois étages (1 min).</b> C'est la structure d'un grand club, comme un centre de formation au football. Un jeune repéré à 16 ans entre par le bas et peut monter. Message direct aux élèves : c'est là que se trouve la porte d'entrée réaliste, pas dans la première équipe. Précisez que peu de clubs français peuvent se payer trois étages — c'est un signe de taille.">
+    <div class="slide-content">
+        <span class="kicker reveal">Saison 2026</span>
+        <h2 class="h-title reveal" style="--d:.06s">Une structure<br>à trois étages</h2>
+        <div class="grid g-3 cascade" style="margin-top:clamp(0.4rem,1.2vw,1rem)">
+            <div class="card accent"><div class="card-n">Étage 1</div><div class="card-t">LEC</div><div class="card-d">L'équipe première, en ligue européenne. Le plus haut niveau accessible depuis la France.</div></div>
+            <div class="card ink"><div class="card-n" style="color:var(--red)">Étage 2</div><div class="card-t">Karmine Corp Blue</div><div class="card-d">Une seconde équipe, également engagée au niveau européen en 2026.</div></div>
+            <div class="card"><div class="card-n">Étage 3</div><div class="card-t">Blue Stars — moins de 19 ans</div><div class="card-d">L'équipe de formation. C'est par là qu'entrent les jeunes joueurs repérés.</div></div>
+        </div>
+        <p class="lead reveal" style="--d:.4s">Un club qui forme lui-même ses joueurs dépend moins du marché des transferts. C'est un <strong>investissement long</strong>, que peu de structures peuvent se permettre.</p>
+    </div>
+</section>
+
+<section class="slide" data-chapter="04 — Deux clubs"
+    data-notes="<b>Comparatif (1 min).</b> Ne lisez pas le tableau ligne par ligne. Prenez trois lignes maximum. La conclusion est en bas : il n'y a pas un seul modèle qui marche. IJC s'appuie sur un groupe et une audience adulte, KC sur une communauté massive. Les deux emploient des gens — c'est ça qui compte pour la salle.">
+    <div class="slide-content">
+        <span class="kicker reveal">Deux modèles</span>
+        <h2 class="h-title reveal" style="--d:.06s">Même sport,<br>stratégies opposées</h2>
+        <div class="vs reveal" style="--d:.16s; margin-top:clamp(0.3rem,1vw,0.8rem)">
+            <div class="panel">
+                <div class="h-sub" style="color:var(--red); margin-bottom:0.6em">Ici Japon Corp. Esport</div>
+                <div class="stack" style="gap:clamp(0.3rem,0.9vh,0.7rem)">
+                    <div class="crow"><span class="ck">Créé en</span><span class="cv">2022, sous le nom Ascent</span></div>
+                    <div class="crow"><span class="ck">Niveau</span><span class="cv">LFL — élite nationale</span></div>
+                    <div class="crow"><span class="ck">Taille</span><span class="cv">15 personnes, staff et joueurs</span></div>
+                    <div class="crow"><span class="ck">Force</span><span class="cv">Adossé à un groupe média, audience adulte et fidèle</span></div>
+                </div>
+            </div>
+            <div class="vsx">vs</div>
+            <div class="panel">
+                <div class="h-sub" style="color:var(--red); margin-bottom:0.6em">Karmine Corp</div>
+                <div class="stack" style="gap:clamp(0.3rem,0.9vh,0.7rem)">
+                    <div class="crow"><span class="ck">Créé en</span><span class="cv">2020, par deux créateurs de contenu</span></div>
+                    <div class="crow"><span class="ck">Niveau</span><span class="cv">LEC — élite européenne</span></div>
+                    <div class="crow"><span class="ck">Taille</span><span class="cv">Plusieurs dizaines de personnes, plusieurs jeux</span></div>
+                    <div class="crow"><span class="ck">Force</span><span class="cv">La communauté la plus bruyante d'Europe</span></div>
+                </div>
+            </div>
+        </div>
+        <p class="micro muted reveal" style="--d:.36s">Il n'existe pas un modèle unique qui gagne. Les deux emploient des professionnels à plein temps.</p>
+    </div>
+</section>
+
+<!-- ============ 05 · COMMENT MARCHE UN CLUB ============ -->
+
+<section class="slide chapter" data-chapter="05 — Le club et son argent"
+    data-notes="<b>Transition (10 s).</b> Chapitre 5, le plus dense. Deux questions : qui travaille dans un club, et avec quel argent. C'est le chapitre où les adultes de la salle décrochent le moins.">
+    <div class="slide-content">
+        <div class="cnum reveal">05</div>
+        <div class="ctitle reveal" style="--d:.1s">Comment marche<br>un <em>club esport</em></div>
+    </div>
+</section>
+
+<section class="slide" data-chapter="05 — Le club et son argent"
+    data-notes="<b>Organigramme (1 min 30).</b> Le chiffre qui frappe : autour de 5 joueurs, il y a facilement 10 à 15 personnes. Faites le calcul à voix haute avec eux. Puis dites la phrase qui change tout : « sur cet organigramme, un seul encadré demande d'être excellent au jeu. Tous les autres demandent d'être excellent à autre chose. »">
+    <div class="slide-content">
+        <span class="kicker reveal">L'organisation</span>
+        <h2 class="h-title reveal" style="--d:.06s">Qui travaille<br>dans un club ?</h2>
+        <div class="grid g-5 cascade" style="margin-top:clamp(0.4rem,1.2vw,1rem)">
+            <div class="card ink"><div class="card-n" style="color:var(--red)">Direction</div><div class="card-t">Président, DG, directeur financier</div><div class="card-d">Stratégie, budget, représentation auprès de la ligue.</div></div>
+            <div class="card accent"><div class="card-n" style="color:#fff">Sportif</div><div class="card-t">Joueurs, coachs, analystes, manager</div><div class="card-d">Le cœur : produire de la performance en compétition.</div></div>
+            <div class="card"><div class="card-n">Contenu</div><div class="card-t">Vidéo, montage, graphisme, réseaux</div><div class="card-d">Transformer l'équipe en récit qu'on a envie de suivre.</div></div>
+            <div class="card"><div class="card-n">Business</div><div class="card-t">Partenariats, merchandising, événementiel</div><div class="card-d">Aller chercher l'argent et le faire fructifier.</div></div>
+            <div class="card"><div class="card-n">Support</div><div class="card-t">Juridique, RH, logistique, informatique</div><div class="card-d">Contrats, visas, déplacements, matériel.</div></div>
+        </div>
+        <p class="lead reveal" style="--d:.5s">Sur ces cinq pôles, <strong>un seul</strong> demande d'être excellent au jeu.</p>
+    </div>
+</section>
+
+<section class="slide" data-chapter="05 — Le club et son argent"
+    data-notes="<b>Le pôle sportif (1 min).</b> Détaillez le coach : il ne joue pas, il prépare. Comparez au sport traditionnel, ça parle tout de suite. L'analyste est le métier le plus sous-estimé et souvent le plus accessible — c'est un travail de données et de vidéo, pas de réflexes. Si un élève est bon en maths et fan de jeu, c'est cette case-là.">
+    <div class="slide-content">
+        <span class="kicker reveal">Zoom</span>
+        <h2 class="h-title reveal" style="--d:.06s">Le pôle sportif,<br>en détail</h2>
+        <div class="grid g-3 cascade" style="margin-top:clamp(0.4rem,1.2vw,1rem)">
+            <div class="card"><div class="card-t">Head coach</div><div class="card-d">Décide de la stratégie, choisit les compositions, mène les débriefs. Il ne joue pas.</div></div>
+            <div class="card"><div class="card-t">Coach assistant</div><div class="card-d">Travaille le détail avec chaque joueur, prépare les entraînements individuels.</div></div>
+            <div class="card accent"><div class="card-t">Analyste</div><div class="card-d">Étudie les données et les matchs adverses. Un métier de tableur et de vidéo, pas de réflexes.</div></div>
+            <div class="card"><div class="card-t">Team manager</div><div class="card-d">Le quotidien : planning, déplacements, vie de groupe, gestion des conflits.</div></div>
+            <div class="card"><div class="card-t">Préparateur mental</div><div class="card-d">Gestion du stress, de la défaite, de la pression du public et des réseaux.</div></div>
+            <div class="card"><div class="card-t">Préparateur physique</div><div class="card-d">Sommeil, posture, poignets, dos, yeux. Les blessures existent bel et bien.</div></div>
+        </div>
+    </div>
+</section>
+
+<section class="slide" data-chapter="05 — Le club et son argent"
+    data-notes="<b>Les revenus (1 min 30) — slide clé du chapitre.</b> Insistez sur le contraste entre la case sponsoring et la case prize money. Beaucoup d'élèves croient que les clubs vivent des gains de tournois. C'est faux : c'est la plus petite part. Un club vit de son audience, comme une chaîne de télévision. Donc : plus de spectateurs = plus de sponsors = plus de salaires.">
+    <div class="slide-content">
+        <span class="kicker reveal">Les revenus</span>
+        <h2 class="h-title reveal" style="--d:.06s">D'où vient<br>l'argent ?</h2>
+        <div class="grid g-3 cascade" style="margin-top:clamp(0.4rem,1.2vw,1rem)">
+            <div class="card accent"><div class="card-n" style="color:#fff">01</div><div class="card-t">Le sponsoring</div><div class="card-d">De loin la première source. Des marques achètent de la visibilité auprès de votre communauté.</div></div>
+            <div class="card"><div class="card-n">02</div><div class="card-t">L'éditeur et la ligue</div><div class="card-d">Reversements liés à la participation, partage des revenus, objets vendus dans le jeu aux couleurs du club.</div></div>
+            <div class="card"><div class="card-n">03</div><div class="card-t">Le merchandising</div><div class="card-d">Maillots, vêtements, objets. Marge réelle mais volumes limités.</div></div>
+            <div class="card"><div class="card-n">04</div><div class="card-t">Le contenu</div><div class="card-d">YouTube, Twitch, TikTok. Publicité, abonnements, contenus sponsorisés.</div></div>
+            <div class="card"><div class="card-n">05</div><div class="card-t">Les transferts</div><div class="card-d">Un club peut être indemnisé quand un autre recrute son joueur sous contrat.</div></div>
+            <div class="card ink"><div class="card-n" style="color:var(--red)">06</div><div class="card-t">Les gains de tournois</div><div class="card-d">La part la plus visible… et la plus petite. Rarement plus de quelques pour cent du budget.</div></div>
+        </div>
+    </div>
+</section>
+
+<section class="slide" data-chapter="05 — Le club et son argent"
+    data-notes="<b>Répartition (1 min).</b> Annoncez clairement que ce sont des ordres de grandeur, pas les chiffres d'un club précis — les budgets réels sont confidentiels. Le message tient en une phrase : environ deux tiers du chiffre d'affaires viennent de marques qui achètent de l'attention. Si l'audience baisse, tout le reste s'effondre.">
+    <div class="slide-content">
+        <span class="kicker reveal">Ordres de grandeur</span>
+        <h2 class="h-title reveal" style="--d:.06s">La répartition<br>typique</h2>
+        <div class="split" style="margin-top:clamp(0.3rem,1vw,0.8rem)">
+            <div style="display:grid; place-items:center"><div class="donut"></div></div>
+            <div class="legend reveal" style="--d:.2s">
+                <div><i style="background:var(--red)"></i><span>Sponsoring et partenariats</span><span class="lv">≈ 58 %</span></div>
+                <div><i style="background:var(--ink)"></i><span>Éditeur, ligue, partage de revenus</span><span class="lv">≈ 18 %</span></div>
+                <div><i style="background:#8c8a87"></i><span>Contenu et diffusion</span><span class="lv">≈ 12 %</span></div>
+                <div><i style="background:#b9b6b3"></i><span>Merchandising</span><span class="lv">≈ 8 %</span></div>
+                <div><i style="background:var(--panel-2)"></i><span>Gains de tournois</span><span class="lv">≈ 4 %</span></div>
+            </div>
+        </div>
+        <p class="micro muted reveal" style="--d:.4s">Fourchettes indicatives, observées sur le marché européen. Les budgets réels des clubs ne sont pas publics et varient fortement d'une structure à l'autre.</p>
+    </div>
+</section>
+
+<section class="slide" data-chapter="05 — Le club et son argent"
+    data-notes="<b>Les dépenses et la réalité économique (1 min 30).</b> Fin du chapitre, et c'est le moment de dire la vérité : la majorité des clubs esport perdent de l'argent. Ce n'est pas décourageant, c'est utile — ça explique pourquoi les clubs cherchent des profils polyvalents, et pourquoi une structure comme IJC s'appuie sur un groupe plus large. Ne terminez pas là-dessus : enchaînez vite sur le chapitre 6.">
+    <div class="slide-content">
+        <div class="split">
+            <div class="stack">
+                <span class="kicker reveal">Et où part-il ?</span>
+                <h2 class="h-title reveal" style="--d:.06s">Les dépenses</h2>
+                <ul class="blist reveal" style="--d:.14s">
+                    <li><strong>Les salaires</strong> — joueurs et staff. Le premier poste, et de loin.</li>
+                    <li><strong>Les déplacements</strong> — matchs, tournois, bootcamps, visas.</li>
+                    <li><strong>La production de contenu</strong> — tournage, montage, matériel.</li>
+                    <li><strong>Les frais de ligue</strong> — participation, licence, obligations.</li>
+                </ul>
+            </div>
+            <div class="panel red reveal" style="--d:.24s">
+                <div class="h-sub" style="margin-bottom:0.6em">La vérité économique</div>
+                <p style="font-size:var(--body-size); line-height:1.5; color:rgba(255,255,255,0.92)">
+                    <strong style="color:#fff">La majorité des clubs esport ne sont pas rentables.</strong>
+                    Le secteur est jeune, les audiences progressent plus vite que les revenus,
+                    et beaucoup de structures vivent grâce à un groupe ou à des investisseurs.
+                </p>
+                <p style="font-size:var(--small-size); line-height:1.5; color:rgba(255,255,255,0.78); margin-top:0.7em">
+                    Conséquence directe pour vous : les clubs recrutent des profils
+                    <strong style="color:#fff">polyvalents</strong>, capables de tenir plusieurs casquettes.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ 06 · LE RYTHME ============ -->
+
+<section class="slide chapter" data-chapter="06 — Le rythme d'une année"
+    data-notes="<b>Transition (10 s).</b> Chapitre 6, respiration après la partie économique. Trois échelles de temps : l'année, la semaine, la journée.">
+    <div class="slide-content">
+        <div class="cnum reveal">06</div>
+        <div class="ctitle reveal" style="--d:.1s">Le rythme<br>d'une <em>année</em></div>
+    </div>
+</section>
+
+<section class="slide" data-chapter="06 — Le rythme d'une année"
+    data-notes="<b>Le calendrier (1 min 30).</b> Parcourez la frise de gauche à droite. Deux choses à souligner : il n'y a quasiment pas de vraie coupure — novembre-décembre, c'est le mercato, la période la plus stressante de l'année, celle où on peut perdre son poste. Et l'été n'est pas des vacances : c'est le deuxième split. Précisez que les formats de ligue changent souvent d'une saison à l'autre.">
+    <div class="slide-content">
+        <span class="kicker reveal">Une saison</span>
+        <h2 class="h-title reveal" style="--d:.06s">Douze mois<br>sans vraie pause</h2>
+        <div class="reveal" style="--d:.16s; margin-top:clamp(0.4rem,1.4vw,1.2rem)">
+            <div class="year">
+                <div class="m">JAN</div><div class="m">FÉV</div><div class="m">MAR</div><div class="m">AVR</div>
+                <div class="m">MAI</div><div class="m">JUIN</div><div class="m">JUIL</div><div class="m">AOÛT</div>
+                <div class="m">SEP</div><div class="m">OCT</div><div class="m">NOV</div><div class="m">DÉC</div>
+            </div>
+            <div class="phase">
+                <span class="on" style="grid-column: span 3">Split 1 — saison régulière</span>
+                <span class="on2" style="grid-column: span 1">Playoffs</span>
+                <span class="on" style="grid-column: span 3">Split 2 — saison régulière</span>
+                <span class="on2" style="grid-column: span 1">Playoffs</span>
+                <span class="on3" style="grid-column: span 2">Compétitions internationales</span>
+                <span style="grid-column: span 2">Mercato &amp; préparation</span>
+            </div>
+        </div>
+        <div class="grid g-3 cascade" style="margin-top:clamp(0.4rem,1.4vw,1.1rem)">
+            <div class="card"><div class="card-t">Les splits</div><div class="card-d">Deux saisons régulières dans l'année, chacune suivie de phases finales.</div></div>
+            <div class="card"><div class="card-t">L'international</div><div class="card-d">EMEA Masters pour les meilleures équipes nationales, puis les Championnats du Monde à l'automne.</div></div>
+            <div class="card accent"><div class="card-t">Le mercato</div><div class="card-d">Novembre-décembre : tout se rejoue. Les contrats se terminent, les équipes se reconstruisent.</div></div>
+        </div>
+    </div>
+</section>
+
+<section class="slide" data-chapter="06 — Le rythme d'une année"
+    data-notes="<b>La semaine (1 min).</b> Le point contre-intuitif : les jours de match sont les plus courts en volume de travail. L'essentiel se joue dans les scrims et surtout dans les débriefs — c'est là qu'on progresse, pas en jouant plus. Le jour off est <i>obligatoire</i> dans les clubs sérieux : sans lui, on grille les joueurs en trois mois.">
+    <div class="slide-content">
+        <span class="kicker reveal">Une semaine type</span>
+        <h2 class="h-title reveal" style="--d:.06s">La semaine<br>d'une équipe</h2>
+        <div class="grid g-4 cascade" style="margin-top:clamp(0.4rem,1.2vw,1.1rem)">
+            <div class="card"><div class="card-n">Lun–Mer</div><div class="card-t">Entraînement</div><div class="card-d">Scrims : des matchs d'entraînement contre d'autres équipes professionnelles, puis débrief vidéo.</div></div>
+            <div class="card accent"><div class="card-n" style="color:#fff">Jeu–Ven</div><div class="card-t">Jours de match</div><div class="card-d">Préparation ciblée le matin, match officiel le soir, débrief à chaud dans la foulée.</div></div>
+            <div class="card"><div class="card-n">Sam</div><div class="card-t">Analyse &amp; contenu</div><div class="card-d">Revue de la semaine, tournages, interviews, réseaux sociaux.</div></div>
+            <div class="card ink"><div class="card-n" style="color:var(--red)">Dim</div><div class="card-t">Jour off</div><div class="card-d">Obligatoire dans les structures sérieuses. Sans repos, les joueurs s'épuisent en quelques mois.</div></div>
+        </div>
+        <p class="lead reveal" style="--d:.45s">Le progrès ne vient pas du temps de jeu, il vient du <strong>débrief</strong>.</p>
+    </div>
+</section>
+
+<section class="slide" data-chapter="06 — Le rythme d'une année"
+    data-notes="<b>La journée type (1 min).</b> Détaillez : ils s'attendent à « il joue toute la journée ». Comptez avec eux le temps réellement passé à jouer en compétition — environ 5 h — contre le reste : sport, analyse, réunions, contenu. Insistez sur le sport à 10 h, ça les surprend toujours. Et sur l'extinction des écrans le soir : c'est une règle dans beaucoup de structures.">
+    <div class="slide-content">
+        <span class="kicker reveal">Une journée type</span>
+        <h2 class="h-title reveal" style="--d:.06s">24 heures<br>d'un joueur pro</h2>
+        <div class="tl reveal" style="--d:.16s; margin-top:clamp(0.3rem,1vw,0.8rem)">
+            <div class="ti"><div class="th">09h30</div><div class="td">Réveil, petit-déjeuner en commun. Beaucoup d'équipes vivent ou travaillent au même endroit.</div></div>
+            <div class="ti"><div class="th">10h30</div><div class="td"><em class="hl">Sport</em> — salle, course, mobilité. Ce n'est pas décoratif : c'est ce qui tient la concentration sur une saison.</div></div>
+            <div class="ti"><div class="th">12h00</div><div class="td">Réunion d'équipe avec le coach : objectifs du jour, adversaire, préparation individuelle.</div></div>
+            <div class="ti"><div class="th">14h00</div><div class="td"><em class="hl">Scrims</em> — deux à trois blocs de matchs d'entraînement contre d'autres équipes pro.</div></div>
+            <div class="ti"><div class="th">19h00</div><div class="td">Débrief vidéo collectif. Le moment le plus important de la journée.</div></div>
+            <div class="ti"><div class="th">21h00</div><div class="td">Jeu individuel, stream, contenu — ou repos. Extinction des écrans en général avant minuit.</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ 07 · JOUEUR, CONTRAT, CARRIÈRE ============ -->
+
+<section class="slide chapter" data-chapter="07 — Joueur, contrat, carrière"
+    data-notes="<b>Transition (10 s).</b> Chapitre 7. Le chapitre le plus attendu : qui sont ces joueurs, combien ils gagnent, ce qu'ils signent, et ce qu'ils deviennent après.">
+    <div class="slide-content">
+        <div class="cnum reveal">07</div>
+        <div class="ctitle reveal" style="--d:.1s">Joueur,<br>contrat,<br><em>carrière</em></div>
+    </div>
+</section>
+
+<section class="slide" data-chapter="07 — Joueur, contrat, carrière"
+    data-notes="<b>Le profil (1 min 30).</b> L'âge frappe toujours : on débute vers 17 ans et on arrête souvent avant 25. Expliquez pourquoi : ce n'est pas physique, c'est l'usure mentale et le rythme. Le point sur le classement : il faut être dans le tout premier centile du serveur, mais ça ne suffit pas — un joueur classé très haut mais ingérable en équipe ne sera jamais recruté.">
+    <div class="slide-content">
+        <div class="split">
+            <div class="stack">
+                <span class="kicker reveal">Le profil</span>
+                <h2 class="h-title reveal" style="--d:.06s">Qui devient<br>joueur pro ?</h2>
+                <p class="lead reveal" style="--d:.14s">
+                    On se fait repérer très jeune, on signe vers 17-18 ans, et la carrière
+                    est <em class="hl">courte</em>. Le talent brut est un billet d'entrée,
+                    pas une garantie.
+                </p>
+            </div>
+            <div class="grid g-2 cascade">
+                <div class="panel"><div class="stat"><div class="num sm">16-18</div><div class="lbl">âge typique du premier contrat</div></div></div>
+                <div class="panel"><div class="stat"><div class="num sm">22-25</div><div class="lbl">âge moyen de fin de carrière</div></div></div>
+                <div class="panel"><div class="stat"><div class="num sm">Top 0,1 %</div><div class="lbl">le classement à atteindre sur le serveur, au minimum</div></div></div>
+                <div class="panel red"><div class="stat on-dark"><div class="num sm">≈ 50</div><div class="lbl">places de titulaire en LFL, pour toute la France</div></div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="slide" data-chapter="07 — Joueur, contrat, carrière"
+    data-notes="<b>Les qualités (1 min 30) — slide importante pédagogiquement.</b> C'est ici qu'on casse le fantasme utilement. Demandez : « à votre avis, pourquoi un joueur classé top 20 européen peut ne jamais être recruté ? » Réponse : parce qu'aucune de ces six cases n'est mécanique. Le recruteur regarde autant le comportement en vocal que les statistiques. Vous pouvez le dire depuis votre expérience de recrutement.">
+    <div class="slide-content">
+        <span class="kicker reveal">Ce qu'on regarde vraiment</span>
+        <h2 class="h-title reveal" style="--d:.06s">Le talent<br>ne suffit pas</h2>
+        <div class="grid g-3 cascade" style="margin-top:clamp(0.4rem,1.2vw,1rem)">
+            <div class="card"><div class="card-t">Être coachable</div><div class="card-d">Accepter d'être corrigé tous les jours, en public, devant l'équipe. Beaucoup de talents s'arrêtent là.</div></div>
+            <div class="card"><div class="card-t">Communiquer</div><div class="card-d">Parler clair sous pression, en anglais la plupart du temps. Une équipe muette perd.</div></div>
+            <div class="card"><div class="card-t">Encaisser</div><div class="card-d">Perdre en public, lire les critiques, revenir le lendemain. La solidité mentale est un critère de recrutement.</div></div>
+            <div class="card"><div class="card-t">S'analyser</div><div class="card-d">Regarder ses propres erreurs en vidéo sans se justifier. C'est un travail, pas un réflexe.</div></div>
+            <div class="card"><div class="card-t">Vivre en groupe</div><div class="card-d">Partager le quotidien avec quatre collègues et un staff, parfois sous le même toit.</div></div>
+            <div class="card accent"><div class="card-t">Être professionnel</div><div class="card-d">Horaires, sommeil, réseaux sociaux, image. Un joueur représente une marque en permanence.</div></div>
+        </div>
+    </div>
+</section>
+
+<section class="slide" data-chapter="07 — Joueur, contrat, carrière"
+    data-notes="<b>Le cadre légal (1 min 30) — slide sérieuse, prenez le temps.</b> La France est un des rares pays à avoir légiféré, en 2016. Avant ça, les joueurs signaient un peu n'importe quoi. Le CDD spécifique protège : durée encadrée, salaire, cotisations, donc chômage et retraite. Signalez aussi la réalité : certains joueurs, en particulier étrangers, sont sous contrat de prestation en tant qu'indépendants — un statut plus souple mais bien moins protecteur.">
+    <div class="slide-content">
+        <div class="split">
+            <div class="stack">
+                <span class="kicker reveal">Le cadre légal</span>
+                <h2 class="h-title reveal" style="--d:.06s">Un contrat<br>de travail,<br>pour de vrai</h2>
+                <p class="lead reveal" style="--d:.14s">
+                    Depuis <em class="hl">2016</em>, la loi française crée un statut propre au joueur
+                    professionnel de jeu vidéo compétitif. La France est l'un des rares
+                    pays au monde à l'avoir fait.
+                </p>
+            </div>
+            <div class="stack">
+                <div class="panel reveal" style="--d:.2s">
+                    <div class="h-sub" style="margin-bottom:0.5em">Le CDD spécifique du joueur professionnel</div>
+                    <ul class="blist tight small">
+                        <li>Durée <strong>minimum 12 mois</strong>, <strong>maximum 5 ans</strong></li>
+                        <li>Un vrai salaire, avec cotisations sociales</li>
+                        <li>Donc : sécurité sociale, chômage, retraite</li>
+                        <li>Employeur agréé par le ministère</li>
+                    </ul>
+                </div>
+                <div class="panel ink reveal" style="--d:.3s">
+                    <div class="h-sub" style="margin-bottom:0.4em">L'autre réalité</div>
+                    <p class="small" style="color:rgba(255,255,255,0.72)">Tous les joueurs ne sont pas salariés. Certains — souvent des joueurs étrangers — signent un <strong style="color:#fff">contrat de prestation</strong> en tant qu'indépendants. Plus souple, nettement moins protecteur.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="slide" data-chapter="07 — Joueur, contrat, carrière"
+    data-notes="<b>Le contenu d'un contrat (1 min 30).</b> C'est concret, ils écoutent. Deux clauses à développer : le droit à l'image, qui explique pourquoi un joueur ne peut pas mettre n'importe quelle marque à l'écran ; et l'interdiction des paris, qui est une règle d'intégrité absolue dans tout l'esport — un joueur qui parie, même sur un autre match, est banni. Les obligations de santé et anti-dopage surprennent, mentionnez-les.">
+    <div class="slide-content">
+        <span class="kicker reveal">Ce qu'il y a dedans</span>
+        <h2 class="h-title reveal" style="--d:.06s">Signer,<br>c'est s'engager</h2>
+        <div class="grid g-3 cascade" style="margin-top:clamp(0.4rem,1.2vw,1rem)">
+            <div class="card"><div class="card-t">Durée &amp; rémunération</div><div class="card-d">Salaire fixe, primes de résultat, parfois un pourcentage sur le merchandising.</div></div>
+            <div class="card"><div class="card-t">Obligations sportives</div><div class="card-d">Présence aux entraînements, aux matchs, aux bootcamps et aux déplacements.</div></div>
+            <div class="card accent"><div class="card-t">Droit à l'image</div><div class="card-d">Le club exploite l'image du joueur. Le joueur ne peut pas promouvoir une marque concurrente.</div></div>
+            <div class="card"><div class="card-t">Réseaux sociaux</div><div class="card-d">Engagement à relayer le club, et à ne pas nuire à sa réputation.</div></div>
+            <div class="card ink"><div class="card-t">Intégrité</div><div class="card-d">Interdiction absolue de parier sur l'esport et de divulguer des informations internes. Sanction : bannissement.</div></div>
+            <div class="card"><div class="card-t">Santé</div><div class="card-d">Visite médicale, suivi, engagement anti-dopage. Oui, le dopage existe dans l'esport.</div></div>
+        </div>
+    </div>
+</section>
+
+<section class="slide" data-chapter="07 — Joueur, contrat, carrière"
+    data-notes="<b>Salaires (1 min) — soyez prudent et honnête.</b> Annoncez que ce sont des fourchettes publiques, pas des chiffres officiels : les contrats sont confidentiels. Le message : oui, on peut très bien vivre en LFL et très très bien vivre en LEC. Mais rappelez la slide précédente : environ 50 places en LFL. L'espérance de gain <i>moyenne</i> pour un jeune qui vise ça est faible. C'est ce raisonnement-là qu'il faut leur transmettre, pas le chiffre.">
+    <div class="slide-content">
+        <span class="kicker reveal">Ordres de grandeur</span>
+        <h2 class="h-title reveal" style="--d:.06s">Combien<br>gagne-t-on ?</h2>
+        <div class="grid g-4 cascade" style="margin-top:clamp(0.4rem,1.2vw,1.1rem)">
+            <div class="card"><div class="card-n">Amateur</div><div class="card-t">0 à quelques centaines d'euros</div><div class="card-d">Souvent des défraiements. On paie parfois de sa poche pour se déplacer.</div></div>
+            <div class="card"><div class="card-n">Division 2</div><div class="card-t">Autour du SMIC</div><div class="card-d">Premier contrat réel. On vit du jeu, sans plus.</div></div>
+            <div class="card accent"><div class="card-n" style="color:#fff">LFL</div><div class="card-t">Quelques milliers d'euros par mois</div><div class="card-d">Un bon salaire de cadre, pour une carrière de cinq ans.</div></div>
+            <div class="card ink"><div class="card-n" style="color:var(--red)">LEC</div><div class="card-t">Plusieurs dizaines de milliers</div><div class="card-d">Le sommet européen, avec un salaire minimum imposé aux clubs par la ligue.</div></div>
+        </div>
+        <p class="micro muted reveal" style="--d:.5s">Fourchettes publiques indicatives. Les contrats sont confidentiels et les écarts entre joueurs d'une même ligue sont très importants.</p>
+    </div>
+</section>
+
+<section class="slide" data-chapter="07 — Joueur, contrat, carrière"
+    data-notes="<b>La reconversion (1 min 30) — c'est la slide la plus utile de tout le deck.</b> Message central : une carrière de joueur, c'est cinq ans. La question n'est pas « est-ce que je vais devenir pro », c'est « qu'est-ce que je fais des trente années suivantes ». Et la bonne nouvelle : la plupart des gens qui font tourner l'industrie sont d'anciens joueurs. Citez Loris Culas chez IJC : ex-joueur pro et streamer, aujourd'hui directeur financier. C'est un exemple maison, il vaut mieux que n'importe quel discours.">
+    <div class="slide-content">
+        <div class="split">
+            <div class="stack">
+                <span class="kicker reveal">Après</span>
+                <h2 class="h-title reveal" style="--d:.06s">Une carrière<br>de cinq ans</h2>
+                <p class="lead reveal" style="--d:.14s">
+                    À 25 ans, un joueur professionnel est en fin de carrière. Il lui reste
+                    quarante ans de vie active. La vraie question n'est donc pas
+                    « est-ce que je vais devenir pro » — c'est <em class="hl">« et après ? »</em>
+                </p>
+                <p class="lead reveal" style="--d:.2s">
+                    C'est pour ça que <strong>continuer ses études compte</strong>, même quand on
+                    s'entraîne dix heures par jour. Les clubs sérieux l'encouragent.
+                </p>
+            </div>
+            <div class="panel reveal" style="--d:.26s">
+                <div class="h-sub" style="margin-bottom:0.6em">Où vont les anciens joueurs</div>
+                <ul class="blist tight small">
+                    <li><strong>Coach ou analyste</strong> — le chemin le plus fréquent</li>
+                    <li><strong>Créateur de contenu, streamer</strong> — l'audience construite pendant la carrière</li>
+                    <li><strong>Casteur, consultant</strong> — commenter et analyser à l'antenne</li>
+                    <li><strong>Direction de club</strong> — management, recrutement, finance</li>
+                    <li><strong>Hors esport</strong> — la majorité, avec des compétences très transférables</li>
+                </ul>
+                <p class="micro muted" style="margin-top:0.8em">Chez Ici Japon Corp, le directeur financier est un ancien joueur professionnel et data analyst.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ 08 · LES MÉTIERS ============ -->
+
+<section class="slide chapter" data-chapter="08 — Les métiers"
+    data-notes="<b>Transition (10 s).</b> Dernier chapitre, celui qui les concerne. Annoncez-le : « maintenant, les vraies portes d'entrée. »">
+    <div class="slide-content">
+        <div class="cnum reveal">08</div>
+        <div class="ctitle reveal" style="--d:.1s">Les métiers<br>et comment<br><em>y entrer</em></div>
+    </div>
+</section>
+
+<section class="slide" data-chapter="08 — Les métiers"
+    data-notes="<b>Métiers sportifs et data (1 min).</b> Pour chaque carte, donnez le profil scolaire en une phrase. Le message : il y a un métier de l'esport pour à peu près chaque matière du lycée. Le coach vient souvent du jeu ; l'analyste vient des maths ; le préparateur mental vient de la psycho. Ce sont trois élèves très différents dans la salle.">
+    <div class="slide-content">
+        <span class="kicker reveal">Famille 1</span>
+        <h2 class="h-title reveal" style="--d:.06s">Performance<br>&amp; données</h2>
+        <div class="grid g-3 cascade" style="margin-top:clamp(0.4rem,1.2vw,1rem)">
+            <div class="card"><div class="card-t">Coach</div><div class="card-d"><strong>Profil :</strong> pédagogue, autorité naturelle, très bonne lecture de jeu.<br><strong>Voie :</strong> souvent ancien joueur, formations STAPS ou management du sport.</div></div>
+            <div class="card accent"><div class="card-t">Analyste / data analyst</div><div class="card-d"><strong>Profil :</strong> rigoureux, à l'aise avec les chiffres et les tableurs.<br><strong>Voie :</strong> maths, statistiques, informatique, école de données.</div></div>
+            <div class="card"><div class="card-t">Team manager</div><div class="card-d"><strong>Profil :</strong> organisé, diplomate, gère l'humain avant tout.<br><strong>Voie :</strong> gestion, management, écoles de commerce ou du sport.</div></div>
+            <div class="card"><div class="card-t">Préparateur mental</div><div class="card-d"><strong>Profil :</strong> à l'écoute, sait faire parler des jeunes sous pression.<br><strong>Voie :</strong> psychologie, psychologie du sport.</div></div>
+            <div class="card"><div class="card-t">Préparateur physique</div><div class="card-d"><strong>Profil :</strong> sportif, connaît le corps et le sommeil.<br><strong>Voie :</strong> STAPS, kinésithérapie.</div></div>
+            <div class="card"><div class="card-t">Recruteur / scout</div><div class="card-d"><strong>Profil :</strong> œil, réseau, patience — regarde des centaines de parties.<br><strong>Voie :</strong> aucune formation type. Ça se construit par la présence.</div></div>
+        </div>
+    </div>
+</section>
+
+<section class="slide" data-chapter="08 — Les métiers"
+    data-notes="<b>Métiers du contenu (1 min).</b> C'est la famille la plus accessible, et il faut le dire franchement : un monteur de 17 ans qui a une chaîne YouTube correcte a un portfolio. Aucun diplôme ne remplace ça. Insistez : dans ces métiers, on recrute sur ce que vous avez déjà fait, pas sur ce que vous avez étudié. C'est une porte d'entrée réelle dès le lycée.">
+    <div class="slide-content">
+        <span class="kicker reveal">Famille 2</span>
+        <h2 class="h-title reveal" style="--d:.06s">Contenu<br>&amp; communauté</h2>
+        <div class="grid g-3 cascade" style="margin-top:clamp(0.4rem,1.2vw,1rem)">
+            <div class="card"><div class="card-t">Community manager</div><div class="card-d"><strong>Profil :</strong> réactif, sens de l'humour, comprend chaque plateforme.<br><strong>Voie :</strong> communication, BTS, écoles de com'.</div></div>
+            <div class="card accent"><div class="card-t">Monteur vidéo</div><div class="card-d"><strong>Profil :</strong> patient, sens du rythme.<br><strong>Voie :</strong> audiovisuel — mais surtout un portfolio. C'est le métier le plus accessible dès le lycée.</div></div>
+            <div class="card"><div class="card-t">Graphiste / motion designer</div><div class="card-d"><strong>Profil :</strong> créatif, maîtrise l'identité visuelle.<br><strong>Voie :</strong> écoles de design, arts appliqués, autodidacte assumé.</div></div>
+            <div class="card"><div class="card-t">Créateur de contenu</div><div class="card-d"><strong>Profil :</strong> à l'aise face caméra, régulier — c'est la régularité qui paie.<br><strong>Voie :</strong> aucune. On commence, et on continue.</div></div>
+            <div class="card"><div class="card-t">Photographe / vidéaste</div><div class="card-d"><strong>Profil :</strong> œil, disponibilité les jours de match.<br><strong>Voie :</strong> photo, audiovisuel, portfolio.</div></div>
+            <div class="card"><div class="card-t">Social media manager</div><div class="card-d"><strong>Profil :</strong> stratège, lit les statistiques d'audience.<br><strong>Voie :</strong> marketing digital, communication.</div></div>
+        </div>
+    </div>
+</section>
+
+<section class="slide" data-chapter="08 — Les métiers"
+    data-notes="<b>Métiers business et médias (1 min).</b> Deux familles en une slide, allez vite. Le point à faire passer : ce sont des métiers classiques — commercial, juriste, comptable, journaliste — exercés dans un secteur qui les passionne. Un juriste esport est d'abord un juriste. Ça rassure énormément les parents et les professeurs présents dans la salle, et c'est vrai.">
+    <div class="slide-content">
+        <span class="kicker reveal">Familles 3 &amp; 4</span>
+        <h2 class="h-title reveal" style="--d:.06s">Business<br>&amp; médias</h2>
+        <div class="grid g-3 cascade" style="margin-top:clamp(0.4rem,1.2vw,1rem)">
+            <div class="card"><div class="card-t">Responsable partenariats</div><div class="card-d"><strong>Profil :</strong> commercial, à l'aise en rendez-vous, sait raconter une audience.<br><strong>Voie :</strong> école de commerce, marketing.</div></div>
+            <div class="card"><div class="card-t">Chef de projet événementiel</div><div class="card-d"><strong>Profil :</strong> organisé, résiste au stress du direct.<br><strong>Voie :</strong> événementiel, tourisme, gestion de projet.</div></div>
+            <div class="card"><div class="card-t">Juriste / DAF</div><div class="card-d"><strong>Profil :</strong> précis. Contrats, droit à l'image, visas, comptabilité.<br><strong>Voie :</strong> droit, école de commerce, expertise comptable.</div></div>
+            <div class="card accent"><div class="card-t">Casteur / commentateur</div><div class="card-d"><strong>Profil :</strong> voix, culture du jeu, endurance — six heures de direct.<br><strong>Voie :</strong> journalisme ou autodidacte, en commençant sur de petits tournois.</div></div>
+            <div class="card"><div class="card-t">Réalisateur / observer</div><div class="card-d"><strong>Profil :</strong> technique, sait où regarder avant que l'action arrive.<br><strong>Voie :</strong> audiovisuel, régie, pratique en tournois amateurs.</div></div>
+            <div class="card"><div class="card-t">Arbitre / admin de tournoi</div><div class="card-d"><strong>Profil :</strong> impartial, connaît le règlement par cœur.<br><strong>Voie :</strong> par les tournois amateurs et étudiants. Très accessible.</div></div>
+        </div>
+    </div>
+</section>
+
+<section class="slide" data-chapter="08 — Les métiers"
+    data-notes="<b>Comment commencer (1 min 30) — la slide la plus actionnable.</b> Ralentissez ici. Ce sont cinq actions qu'ils peuvent faire ce week-end, sans autorisation, sans argent, sans diplôme. Le point 5 est le plus important : dans ce secteur, on recrute des gens qu'on a déjà vus travailler. Le tournoi inter-classes du lycée est un vrai point de départ — dites-le sérieusement, ce n'est pas une consolation.">
+    <div class="slide-content">
+        <div class="split wide-left">
+            <div class="stack">
+                <span class="kicker reveal">Concrètement</span>
+                <h2 class="h-title reveal" style="--d:.06s">Ce que vous<br>pouvez faire<br>dès maintenant</h2>
+                <p class="lead reveal" style="--d:.14s">
+                    Aucune de ces cinq choses ne demande d'argent, de diplôme
+                    ou d'autorisation. Elles demandent de la régularité.
+                </p>
+            </div>
+            <div class="panel">
+                <ol class="nlist">
+                    <li><span><strong>Fabriquez quelque chose.</strong> Un montage, une affiche, un compte d'analyses. Un portfolio bat un CV.</span></li>
+                    <li><span><strong>Organisez un tournoi.</strong> Dans votre classe, votre lycée. Vous apprendrez le règlement, le planning, la gestion des conflits.</span></li>
+                    <li><span><strong>Regardez comme un professionnel.</strong> Pas seulement le match : la production, le montage, la manière dont on raconte.</span></li>
+                    <li><span><strong>Apprenez l'anglais.</strong> Ce n'est pas négociable. Toute l'industrie travaille en anglais.</span></li>
+                    <li><span><strong>Soyez présent et fiable.</strong> Bénévolat sur des tournois amateurs. On recrute ceux qu'on a vus travailler.</span></li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="slide" data-chapter="08 — Les métiers"
+    data-notes="<b>Formations (45 s).</b> Rapide et honnête. Prévenez-les : beaucoup d'écoles privées facturent cher des formations « esport » de qualité très variable. Le conseil à donner : privilégier un diplôme reconnu dans un métier réel — communication, data, droit, audiovisuel, commerce — et se spécialiser esport par la pratique et le réseau. C'est plus sûr pour eux, et les parents apprécieront de l'entendre.">
+    <div class="slide-content">
+        <span class="kicker reveal">Se former</span>
+        <h2 class="h-title reveal" style="--d:.06s">Quelles études ?</h2>
+        <div class="grid g-2 cascade" style="margin-top:clamp(0.4rem,1.2vw,1rem)">
+            <div class="panel">
+                <div class="h-sub" style="margin-bottom:0.5em">La voie sûre</div>
+                <p class="small muted">Un diplôme reconnu dans un vrai métier — communication, marketing, données, droit, audiovisuel, commerce, STAPS — puis une spécialisation esport par la pratique et le réseau.</p>
+            </div>
+            <div class="panel">
+                <div class="h-sub" style="margin-bottom:0.5em">Les cursus esport</div>
+                <p class="small muted">Il existe des formations dédiées, du BTS au master. Certaines sont excellentes, d'autres beaucoup moins. Vérifiez la reconnaissance du diplôme et le taux d'insertion réel.</p>
+            </div>
+            <div class="panel">
+                <div class="h-sub" style="margin-bottom:0.5em">L'esport universitaire</div>
+                <p class="small muted">De plus en plus d'universités et de lycées ont une équipe ou une association. C'est le terrain de jeu idéal pour tester un rôle sans risque.</p>
+            </div>
+            <div class="panel red">
+                <div class="h-sub" style="margin-bottom:0.5em">Le vrai diplôme</div>
+                <p class="small" style="color:rgba(255,255,255,0.86)">Dans ce secteur, ce qu'on regarde d'abord, c'est ce que vous avez <strong style="color:#fff">déjà fait</strong>. Commencez tôt, montrez-le, gardez une trace de tout.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ CONCLUSION ============ -->
+
+<section class="slide" data-chapter="À retenir"
+    data-notes="<b>Synthèse (1 min).</b> Trois phrases, pas plus. Faites une pause après chacune. C'est ce qu'ils raconteront à table ce soir — donc choisissez de le dire lentement.">
+    <div class="slide-content">
+        <span class="kicker reveal">Si vous ne retenez que trois choses</span>
+        <div class="stack" style="gap:clamp(0.5rem,1.6vw,1.4rem); margin-top:clamp(0.3rem,1vw,0.8rem)">
+            <div class="quote reveal" style="--d:.08s">01 — L'esport est une <em>industrie</em>,<br>pas seulement un jeu.</div>
+            <div class="quote reveal" style="--d:.2s">02 — Autour de cinq joueurs,<br>il y a <em>quinze métiers</em>.</div>
+            <div class="quote reveal" style="--d:.32s">03 — On y entre en <em>fabriquant</em>,<br>pas en attendant.</div>
+        </div>
+    </div>
+</section>
+
+<section class="slide" data-chapter="Questions"
+    data-notes="<b>Questions (3 à 5 min).</b> Gardez au minimum trois minutes. Si personne ne démarre, lancez vous-même : « la question qu'on me pose le plus souvent, c'est combien gagne un joueur — on en a parlé. La deuxième, c'est comment je me suis retrouvé là. » Racontez votre parcours en deux minutes : c'est souvent le moment dont ils se souviendront le plus.">
+    <div class="slide-content" style="justify-content:flex-end">
+        <div class="stack" style="gap:clamp(0.5rem,1.5vw,1.3rem)">
+            <span class="pill red reveal">À vous</span>
+            <h2 class="h-display reveal" style="--d:.08s">Des<br>questions ?</h2>
+            <p class="lead reveal" style="--d:.16s; max-width:46ch">
+                Merci de votre attention.
+            </p>
+            <div class="row reveal" style="--d:.24s">
+                <span class="pill">Ici Japon Corp. Esport</span>
+                <span class="pill ghost">@icijaponesport</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="slide" data-chapter="Sources"
+    data-notes="<b>Slide technique — ne la projetez pas en classe.</b> Elle est là pour vous : elle trace l'origine de chaque chiffre et signale ce qui est une estimation. Vérifiez la composition de l'équipe et les résultats récents avant chaque intervention, ça bouge vite.">
+    <div class="slide-content">
+        <span class="kicker reveal">Pour le présentateur</span>
+        <h2 class="h-title reveal" style="--d:.06s">Sources<br>&amp; précisions</h2>
+        <div class="grid g-2 cascade" style="margin-top:clamp(0.4rem,1.2vw,1rem)">
+            <div class="panel">
+                <div class="h-sub" style="margin-bottom:0.5em">Chiffres vérifiés</div>
+                <ul class="blist tight small">
+                    <li>Communauté, effectif, direction, écosystème IJC : dossier <em>Presentation IJC × Kaboom</em></li>
+                    <li>Audiences des ligues 2025 : Esports Charts, via le même dossier</li>
+                    <li>Effectif LFL 2026 et palmarès : Leaguepedia / Liquipedia</li>
+                    <li>Structure Karmine Corp 2026 : presse spécialisée esport</li>
+                </ul>
+            </div>
+            <div class="panel">
+                <div class="h-sub" style="margin-bottom:0.5em">Estimations, à annoncer comme telles</div>
+                <ul class="blist tight small">
+                    <li>Répartition des revenus d'un club : ordres de grandeur du marché européen</li>
+                    <li>Fourchettes de salaires : montants publics indicatifs, contrats confidentiels</li>
+                    <li>« 1 joueur sur 10 000 », « ≈ 50 places en LFL » : ordres de grandeur</li>
+                    <li>Âges de début et de fin de carrière : moyennes observées</li>
+                </ul>
+            </div>
+        </div>
+        <p class="micro muted reveal" style="--d:.4s">Les effectifs, formats de ligue et résultats évoluent à chaque saison : vérifiez le chapitre 4 avant chaque intervention.</p>
+    </div>
+</section>
+
+</main>
+
+<!-- Interface de présentation -->
+<div class="hud" role="status" aria-live="polite">
+    <span class="chip" id="counter">1 / 1</span>
+    <span class="chip" id="timer" title="Touche T pour démarrer ou arrêter">45:00</span>
+    <span class="chip hint"><kbd>→</kbd> suivant · <kbd>N</kbd> notes · <kbd>T</kbd> chrono</span>
+</div>
+
+<aside class="notes-panel" id="notesPanel" aria-label="Notes de l'orateur">
+    <h4 id="notesTitle">Notes de l'orateur</h4>
+    <div class="nbody" id="notesBody"></div>
+</aside>
+
+<script>
+/* =========================================================
+   CONTRÔLEUR DE PRÉSENTATION
+   Navigation clavier / molette / tactile, barre de progression,
+   animations au défilement, notes orateur et chronomètre.
+   ========================================================= */
+class SlidePresentation {
+    constructor() {
+        this.slides   = Array.from(document.querySelectorAll('.slide'));
+        this.current  = 0;
+        this.total    = this.slides.length;
+
+        this.progress = document.getElementById('progress');
+        this.counter  = document.getElementById('counter');
+        this.timerEl  = document.getElementById('timer');
+        this.notesEl  = document.getElementById('notesPanel');
+        this.notesBody= document.getElementById('notesBody');
+
+        this.decorate();
+        this.setupIntersectionObserver();
+        this.setupKeyboardNav();
+        this.setupTouchNav();
+        this.setupWheelNav();
+        this.setupTimer();
+        this.update();
+    }
+
+    /* --- Habillage : logo, pastille chapitre, numéro, décor --- */
+    decorate() {
+        const octo = document.getElementById('tpl-octo');
+        const arcs = document.getElementById('tpl-arcs');
+        const logo = document.getElementById('tpl-logo');
+
+        this.slides.forEach((slide, i) => {
+            // Décor de fond (poulpe fantôme + arcs embossés)
+            const deco = document.createElement('div');
+            deco.className = 'deco';
+            deco.setAttribute('aria-hidden', 'true');
+            deco.appendChild(octo.content.cloneNode(true));
+            deco.appendChild(arcs.content.cloneNode(true));
+            slide.insertBefore(deco, slide.firstChild);
+
+            // Logo IJC
+            const l = document.createElement('div');
+            l.className = 'deck-logo';
+            l.setAttribute('aria-hidden', 'true');
+            l.appendChild(logo.content.cloneNode(true));
+            slide.appendChild(l);
+
+            // Pastille de chapitre
+            const chapter = slide.dataset.chapter;
+            if (chapter) {
+                const c = document.createElement('div');
+                c.className = 'deck-chapter';
+                c.textContent = chapter;
+                slide.appendChild(c);
+            }
+
+            // Numéro de page (masqué sur la slide de titre)
+            if (i > 0) {
+                const n = document.createElement('div');
+                n.className = 'deck-num';
+                n.textContent = i + 1;
+                slide.appendChild(n);
+            }
+
+            slide.setAttribute('aria-label', 'Diapositive ' + (i + 1) + ' sur ' + this.total);
+        });
+    }
+
+    /* --- Animations déclenchées à l'entrée dans le viewport --- */
+    setupIntersectionObserver() {
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach((e) => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                    const i = this.slides.indexOf(e.target);
+                    if (i !== -1 && e.intersectionRatio > 0.55) {
+                        this.current = i;
+                        this.update();
+                    }
+                }
+            });
+        }, { threshold: [0.25, 0.6] });
+
+        this.slides.forEach((s) => io.observe(s));
+    }
+
+    goTo(i) {
+        this.current = Math.max(0, Math.min(this.total - 1, i));
+        this.slides[this.current].scrollIntoView({ behavior: 'smooth', block: 'start' });
+        this.update();
+    }
+    next() { this.goTo(this.current + 1); }
+    prev() { this.goTo(this.current - 1); }
+
+    update() {
+        const pct = this.total > 1 ? (this.current / (this.total - 1)) * 100 : 100;
+        this.progress.style.width = pct + '%';
+        this.progress.setAttribute('aria-valuenow', Math.round(pct));
+        this.counter.textContent = (this.current + 1) + ' / ' + this.total;
+        this.notesBody.innerHTML = this.slides[this.current].dataset.notes || '<em>Pas de note pour cette diapositive.</em>';
+    }
+
+    /* --- Clavier --- */
+    setupKeyboardNav() {
+        document.addEventListener('keydown', (e) => {
+            switch (e.key) {
+                case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ':
+                    e.preventDefault(); this.next(); break;
+                case 'ArrowLeft': case 'ArrowUp': case 'PageUp':
+                    e.preventDefault(); this.prev(); break;
+                case 'Home': e.preventDefault(); this.goTo(0); break;
+                case 'End':  e.preventDefault(); this.goTo(this.total - 1); break;
+                case 'n': case 'N': this.notesEl.classList.toggle('open'); break;
+                case 't': case 'T': this.toggleTimer(); break;
+                case 'f': case 'F':
+                    if (document.fullscreenElement) document.exitFullscreen();
+                    else document.documentElement.requestFullscreen?.();
+                    break;
+            }
+        });
+    }
+
+    /* --- Tactile : balayage vertical --- */
+    setupTouchNav() {
+        let y0 = null;
+        document.addEventListener('touchstart', (e) => { y0 = e.touches[0].clientY; }, { passive: true });
+        document.addEventListener('touchend', (e) => {
+            if (y0 === null) return;
+            const dy = y0 - e.changedTouches[0].clientY;
+            if (Math.abs(dy) > 60) { dy > 0 ? this.next() : this.prev(); }
+            y0 = null;
+        }, { passive: true });
+    }
+
+    /* --- Molette : un cran = une diapositive --- */
+    setupWheelNav() {
+        let lock = false;
+        window.addEventListener('wheel', (e) => {
+            if (lock || Math.abs(e.deltaY) < 12) return;
+            lock = true;
+            e.deltaY > 0 ? this.next() : this.prev();
+            setTimeout(() => { lock = false; }, 620);
+        }, { passive: true });
+    }
+
+    /* --- Chronomètre de 45 minutes (touche T) --- */
+    setupTimer() {
+        this.remaining = 45 * 60;
+        this.running   = false;
+        this.renderTimer();
+    }
+    toggleTimer() {
+        this.running = !this.running;
+        this.timerEl.classList.toggle('live', this.running);
+        if (this.running) {
+            this.tick = setInterval(() => {
+                if (this.remaining > 0) this.remaining--;
+                this.renderTimer();
+            }, 1000);
+        } else {
+            clearInterval(this.tick);
+        }
+    }
+    renderTimer() {
+        const m = String(Math.floor(this.remaining / 60)).padStart(2, '0');
+        const s = String(this.remaining % 60).padStart(2, '0');
+        this.timerEl.textContent = m + ':' + s;
+    }
+}
+
+new SlidePresentation();
+</script>
+</body>
+</html>
