@@ -510,7 +510,7 @@ em.hl   { font-style: normal; color: var(--red); font-weight: 700; }
    CLASSEMENT DES JEUX
    ========================================================= */
 .games { display: flex; flex-direction: column; gap: clamp(0.24rem, 0.8vh, 0.65rem); }
-.game { display: grid; grid-template-columns: auto clamp(88px, 12vw, 190px) 1fr auto; gap: 0.7em; align-items: center; }
+.game { display: grid; grid-template-columns: auto clamp(88px, 15vw, 268px) 1fr auto; gap: 0.7em; align-items: center; }
 .game .grk { font-family: var(--font-display); color: var(--red); font-size: clamp(0.8rem, 1.3vw, 1.25rem); width: 1.4em; }
 .game .gnm { font-weight: 800; font-size: var(--small-size); line-height: 1.15; }
 .game .gnm span { display: block; font-weight: 500; color: var(--ink-soft); font-size: var(--micro-size); }
@@ -945,6 +945,15 @@ em.hl   { font-style: normal; color: var(--red); font-weight: 700; }
 /* Blocs de commentaire secondaires : on les sacrifie sur les écrans
    très bas, où ils feraient déborder la slide. Le propos reste dans
    les notes de l'orateur. */
+/* Blocs sacrifiables sur ecran etroit (telephone en portrait) */
+@media (max-width: 560px) {
+    .hide-narrow { display: none !important; }
+    /* Listes de reference denses (slide de sources) : on resserre
+       pour qu'elles tiennent en portrait telephone. */
+    .g-2 .blist { gap: 0.18rem; }
+    .g-2 .blist.tight li { font-size: var(--micro-size); line-height: 1.28; padding-left: 1.15em; }
+}
+
 @media (max-height: 470px) {
     .hide-short { display: none !important; }
     /* Classement des jeux : on retire le sous-titre genre/région,
@@ -2343,7 +2352,7 @@ em.hl   { font-style: normal; color: var(--red); font-weight: 700; }
                 </ul>
             </div>
         </div>
-        <p class="micro muted reveal" style="--d:.4s">Les effectifs, formats de ligue et résultats évoluent à chaque saison : vérifiez le chapitre 4 avant chaque intervention. Photos et logos issus du dossier Ici Japon Corp ; visuel et logo League of Legends © Riot Games, usage pédagogique.</p>
+        <p class="micro muted reveal hide-narrow" style="--d:.4s">Les effectifs, formats de ligue et résultats évoluent à chaque saison : vérifiez le chapitre 4 avant chaque intervention. Photos et logos issus du dossier Ici Japon Corp ; visuel et logo League of Legends © Riot Games, usage pédagogique.</p>
     </div>
 </section>
 
